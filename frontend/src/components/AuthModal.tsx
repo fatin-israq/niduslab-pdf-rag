@@ -22,8 +22,12 @@ interface AuthModalProps {
   onAuthSuccess: (session: Session) => Promise<void>;
 }
 
-export function AuthModal({
-  open,
+export function AuthModal(props: AuthModalProps) {
+  if (!props.open) return null;
+  return <AuthModalDialog {...props} />;
+}
+
+function AuthModalDialog({
   guestSessionCount,
   onClose,
   onAuthSuccess,
@@ -40,9 +44,6 @@ export function AuthModal({
   const supabaseConfigured = isSupabaseConfigured();
 
   useEffect(() => {
-    if (!open) return;
-    setErrorMsg(null);
-    setInfoMsg(null);
     const timer = window.setTimeout(() => emailRef.current?.focus(), 40);
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -52,9 +53,7 @@ export function AuthModal({
       window.clearTimeout(timer);
       window.removeEventListener("keydown", handleKeyDown);
     };
-  }, [open, onClose]);
-
-  if (!open) return null;
+  }, [onClose]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -20,13 +20,15 @@ import {
 import type { SessionRecord } from "@/lib/types";
 
 interface SidebarProps {
-  open: boolean;
+  desktopOpen: boolean;
+  mobileOpen: boolean;
   sessions: SessionRecord[];
   activeSessionId: string | null;
   loadingSessions: boolean;
   storageMode: "supabase" | "local_fallback";
   user: User | null;
-  onClose: () => void;
+  onCloseDesktop: () => void;
+  onCloseMobile: () => void;
   onNewChat: () => void;
   onSelectSession: (sessionId: string) => void;
   onRenameSession: (sessionId: string, title: string) => Promise<void>;
@@ -81,13 +83,15 @@ function getUserInitials(email?: string | null): string {
 }
 
 export function Sidebar({
-  open,
+  desktopOpen,
+  mobileOpen,
   sessions,
   activeSessionId,
   loadingSessions,
   storageMode,
   user,
-  onClose,
+  onCloseDesktop,
+  onCloseMobile,
   onNewChat,
   onSelectSession,
   onRenameSession,
@@ -161,7 +165,7 @@ export function Sidebar({
     }
   };
 
-  const sidebarContent = (
+  const renderSidebarContent = (onClosePanel: () => void) => (
     <aside
       aria-label="Chat history and account"
       className="flex h-full w-[276px] shrink-0 flex-col border-r border-[var(--border-subtle)] bg-[var(--surface-sidebar)]"
@@ -188,7 +192,7 @@ export function Sidebar({
 
         <button
           type="button"
-          onClick={onClose}
+          onClick={onClosePanel}
           title="Collapse sidebar"
           aria-label="Collapse sidebar"
           className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--ink-muted)] transition-colors hover:bg-[var(--surface-elevated)] hover:text-[var(--ink-primary)]"
@@ -216,6 +220,8 @@ export function Sidebar({
         <div className="relative">
           <Search className="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-[var(--ink-muted)]" />
           <input
+            id="sidebar-session-search"
+            name="sessionSearch"
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -463,10 +469,14 @@ export function Sidebar({
   return (
     <>
       {/* Desktop collapsible rail */}
-      {open && <div className="hidden h-full lg:flex">{sidebarContent}</div>}
+      {desktopOpen && (
+        <div className="hidden h-full lg:flex">
+          {renderSidebarContent(onCloseDesktop)}
+        </div>
+      )}
 
       {/* Mobile slide-over drawer */}
-      {open && (
+      {mobileOpen && (
         <div
           className="fixed inset-0 z-40 flex lg:hidden"
           role="dialog"
@@ -475,9 +485,11 @@ export function Sidebar({
         >
           <div
             className="fixed inset-0 bg-black/40 backdrop-blur-[1px]"
-            onClick={onClose}
+            onClick={onCloseMobile}
           />
-          <div className="relative z-10 flex h-full">{sidebarContent}</div>
+          <div className="relative z-10 flex h-full">
+            {renderSidebarContent(onCloseMobile)}
+          </div>
         </div>
       )}
     </>

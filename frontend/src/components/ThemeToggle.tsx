@@ -1,22 +1,42 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
 
 const THEME_STORAGE_KEY = "nidus_theme";
 
-export function ThemeToggle({ className = "" }: { className?: string }) {
-  const [isDark, setIsDark] = useState(false);
-  const [mounted, setMounted] = useState(false);
+function subscribeTheme(onStoreChange: () => void): () => void {
+  if (typeof window === "undefined") return () => {};
+  const observer = new MutationObserver(onStoreChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  window.addEventListener("storage", onStoreChange);
+  return () => {
+    observer.disconnect();
+    window.removeEventListener("storage", onStoreChange);
+  };
+}
 
-  useEffect(() => {
-    setMounted(true);
-    setIsDark(document.documentElement.classList.contains("dark"));
-  }, []);
+function getThemeSnapshot(): boolean {
+  if (typeof document === "undefined") return false;
+  return document.documentElement.classList.contains("dark");
+}
+
+function getServerThemeSnapshot(): boolean {
+  return false;
+}
+
+export function ThemeToggle({ className = "" }: { className?: string }) {
+  const isDark = useSyncExternalStore(
+    subscribeTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot
+  );
 
   const toggleTheme = () => {
     const nextDark = !isDark;
-    setIsDark(nextDark);
     document.documentElement.classList.toggle("dark", nextDark);
     try {
       window.localStorage.setItem(THEME_STORAGE_KEY, nextDark ? "dark" : "light");
@@ -29,11 +49,11 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={toggleTheme}
-      title={mounted ? (isDark ? "Switch to Parchment Light" : "Switch to Obsidian Dark") : "Toggle theme"}
-      aria-label={mounted ? (isDark ? "Switch to light mode" : "Switch to dark mode") : "Toggle color theme"}
+      title={isDark ? "Switch to Parchment Light" : "Switch to Obsidian Dark"}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       className={`inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] ${className}`}
     >
-      {mounted && isDark ? (
+      {isDark ? (
         <Sun className="h-4 w-4" aria-hidden="true" />
       ) : (
         <Moon className="h-4 w-4" aria-hidden="true" />

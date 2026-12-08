@@ -35,30 +35,59 @@
 }
 
 .dark {
-  --surface-page: #111214;
-  --surface-sidebar: #15171b;
-  --surface-card: #181a1f;
-  --surface-elevated: #21242c;
-  --surface-code: #121418;
-  --surface-user-bubble: #20232b;
+  /* Perplexity-inspired Graphite Obsidian + Deep Petrol Teal Dark Mode */
+  --surface-page: #16171b;
+  --surface-sidebar: #16171b;
+  --surface-card: #202125;
+  --surface-elevated: #282a30;
+  --surface-code: #121317;
+  --surface-user-bubble: #202125;
 
-  --border-subtle: #262932;
-  --border-strong: #373c4a;
+  --border-subtle: #25272d;
+  --border-strong: #32353e;
 
-  --ink-primary: #ececee;
-  --ink-secondary: #a5aab5;
-  --ink-muted: #727785;
+  --ink-primary: #f1f2f4;
+  --ink-secondary: #a1a3aa;
+  --ink-muted: #6e7078;
 
-  --accent-amber: #e28b25;
-  --accent-amber-soft: rgba(226, 139, 37, 0.14);
-  --accent-blue: #60a5fa;
-  --accent-blue-soft: rgba(96, 165, 250, 0.13);
+  /* Petrol Teal signature accent (replaces warm amber in dark mode) */
+  --accent-amber: #20b8cd;
+  --accent-amber-soft: rgba(32, 184, 205, 0.14);
+  --accent-blue: #38bdf8;
+  --accent-blue-soft: rgba(56, 189, 248, 0.13);
   --accent-emerald: #2dd4bf;
-  --accent-emerald-soft: rgba(45, 212, 191, 0.12);
+  --accent-emerald-soft: rgba(45, 212, 191, 0.13);
   --accent-danger: #f87171;
   --accent-danger-soft: rgba(248, 113, 113, 0.14);
 
+  /* Reference-sampled petrol teal card gradients */
+  --teal-card-hero: linear-gradient(135deg, #065d66 0%, #19797e 100%);
+  --teal-card-deep: linear-gradient(135deg, #0b2025 0%, #0e2d33 100%);
+  --teal-card-border: #1a4750;
+  --teal-card-border-hover: #248a96;
+
   color-scheme: dark;
+}
+
+/* Subtle petrol-teal dark mode treatments for starter cards */
+.dark .starter-card-featured {
+  background: var(--teal-card-hero);
+  border-color: #21838a;
+}
+
+.dark .starter-card-featured:hover {
+  border-color: #2fc2d6;
+  filter: brightness(1.06);
+}
+
+.dark .starter-card-teal {
+  background: var(--teal-card-deep);
+  border-color: var(--teal-card-border);
+}
+
+.dark .starter-card-teal:hover {
+  border-color: var(--teal-card-border-hover);
+  background: linear-gradient(135deg, #0d272d 0%, #11373e 100%);
 }
 
 @theme inline {

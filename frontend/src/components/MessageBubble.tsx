@@ -122,9 +122,12 @@ export function MessageBubble({
               </span>
               <span className="truncate font-mono text-[11px] text-[var(--ink-muted)]">
                 {hasMath
-                  ? `${message.math_trace.length} verified ${
-                      message.math_trace.length === 1 ? "calculation" : "calculations"
-                    }`
+                  ? message.math_trace.length === 1
+                    ? `${message.math_trace[0].expression} = ${
+                        message.math_trace[0].formatted_result ||
+                        String(message.math_trace[0].result ?? "")
+                      }`
+                    : `${message.math_trace.length} verified calculations`
                   : `${message.sources.length} ${
                       message.sources.length === 1 ? "source" : "sources"
                     }`}

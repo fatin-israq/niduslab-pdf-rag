@@ -28,6 +28,7 @@ interface ChatCanvasProps {
   activeSourceKey: string | null;
   health: HealthResponse | null;
   onOpenSidebar: () => void;
+  onOpenMobileSidebar: () => void;
   onToggleInspector: () => void;
   onSendMessage: (question: string) => void;
   onStopStreaming: () => void;
@@ -64,6 +65,7 @@ export function ChatCanvas({
   activeSourceKey,
   health,
   onOpenSidebar,
+  onOpenMobileSidebar,
   onToggleInspector,
   onSendMessage,
   onStopStreaming,
@@ -116,13 +118,23 @@ export function ChatCanvas({
       {/* Compact Editorial Top Bar */}
       <header className="flex h-13 shrink-0 items-center justify-between gap-3 border-b border-[var(--border-subtle)] bg-[var(--surface-page)]/90 px-4 backdrop-blur-xs">
         <div className="flex min-w-0 items-center gap-2.5">
+          <button
+            type="button"
+            onClick={onOpenMobileSidebar}
+            title="Open sidebar"
+            aria-label="Open conversation sidebar"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] lg:hidden"
+          >
+            <PanelLeftOpen className="h-4 w-4" />
+          </button>
+
           {!sidebarOpen && (
             <button
               type="button"
               onClick={onOpenSidebar}
               title="Open sidebar"
               aria-label="Open sidebar"
-              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)]"
+              className="hidden h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink-primary)] lg:inline-flex"
             >
               <PanelLeftOpen className="h-4 w-4" />
             </button>
@@ -175,7 +187,7 @@ export function ChatCanvas({
             <PanelRightOpen className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Inspector</span>
             {inspectorBadgeCount > 0 && (
-              <span className="rounded-full bg-[var(--surface-elevated)] px-1.5 py-0.2 font-mono text-[10px] text-[var(--ink-primary)]">
+              <span className="rounded-full bg-[var(--surface-elevated)] px-1.5 py-0.5 font-mono text-[10px] leading-none text-[var(--ink-primary)]">
                 {inspectorBadgeCount}
               </span>
             )}
@@ -222,38 +234,65 @@ export function ChatCanvas({
               </p>
 
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {STARTER_PROMPTS.map((starter, index) => (
-                  <button
-                    key={starter.id}
-                    type="button"
-                    disabled={isStreaming}
-                    onClick={() => handleStarterClick(starter)}
-                    className={`group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3.5 text-left transition-all hover:border-[var(--border-strong)] hover:bg-[var(--surface-sidebar)]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] disabled:opacity-60 ${
-                      index === STARTER_PROMPTS.length - 1 ? "sm:col-span-2" : ""
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span
-                        className={`rounded-md px-2 py-0.5 text-[11px] font-medium ${categoryPillClass(
-                          starter.category
-                        )}`}
+                {STARTER_PROMPTS.map((starter, index) => {
+                  const isFeatured = index === 0;
+                  const darkCardClass = isFeatured
+                    ? "starter-card-featured"
+                    : "starter-card-teal";
+
+                  return (
+                    <button
+                      key={starter.id}
+                      type="button"
+                      disabled={isStreaming}
+                      onClick={() => handleStarterClick(starter)}
+                      className={`group flex flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3.5 text-left transition-all hover:border-[var(--border-strong)] hover:bg-[var(--surface-sidebar)]/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-amber)] disabled:opacity-60 ${darkCardClass} ${
+                        index === STARTER_PROMPTS.length - 1 ? "sm:col-span-2" : ""
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span
+                          className={`rounded-md px-2 py-0.5 text-[11px] font-medium ${
+                            isFeatured
+                              ? `${categoryPillClass(starter.category)} dark:bg-white/15 dark:text-white`
+                              : categoryPillClass(starter.category)
+                          }`}
+                        >
+                          {starter.category}
+                        </span>
+                        <span
+                          className={`font-mono text-[11px] transition-transform group-hover:translate-x-0.5 ${
+                            isFeatured
+                              ? "text-[var(--ink-muted)] dark:text-white/80"
+                              : "text-[var(--ink-muted)]"
+                          }`}
+                        >
+                          Ask →
+                        </span>
+                      </div>
+
+                      <p
+                        className={`mt-2 text-sm font-medium leading-snug ${
+                          isFeatured
+                            ? "text-[var(--ink-primary)] dark:text-white"
+                            : "text-[var(--ink-primary)]"
+                        }`}
                       >
-                        {starter.category}
-                      </span>
-                      <span className="font-mono text-[11px] text-[var(--ink-muted)] transition-transform group-hover:translate-x-0.5">
-                        Ask →
-                      </span>
-                    </div>
+                        {starter.question}
+                      </p>
 
-                    <p className="mt-2 text-sm font-medium leading-snug text-[var(--ink-primary)]">
-                      {starter.question}
-                    </p>
-
-                    <p className="mt-1.5 text-xs text-[var(--ink-muted)]">
-                      {starter.hint}
-                    </p>
-                  </button>
-                ))}
+                      <p
+                        className={`mt-1.5 text-xs ${
+                          isFeatured
+                            ? "text-[var(--ink-muted)] dark:text-white/75"
+                            : "text-[var(--ink-muted)]"
+                        }`}
+                      >
+                        {starter.hint}
+                      </p>
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -283,6 +322,8 @@ export function ChatCanvas({
             }`}
           >
             <textarea
+              id="chat-question-input"
+              name="question"
               ref={textareaRef}
               rows={1}
               value={input}
@@ -315,7 +356,7 @@ export function ChatCanvas({
                 disabled={!input.trim() || overLimit}
                 title="Send question (Enter)"
                 aria-label="Send question"
-                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--ink-primary)] text-[var(--surface-page)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-35"
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--ink-primary)] text-[var(--surface-page)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-35"
               >
                 <ArrowUp className="h-4 w-4" />
               </button>
