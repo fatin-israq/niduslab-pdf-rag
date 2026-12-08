@@ -1,0 +1,848 @@
+{
+  "summary": {
+    "timestamp_utc": "2026-12-08T15:31:59.292132+00:00",
+    "total_questions": 31,
+    "passed": 30,
+    "failed": 1,
+    "pass_rate_pct": 96.77,
+    "schema_ok_count": 30,
+    "answer_ok_count": 30,
+    "citation_ok_count": 30,
+    "avg_latency_ms": 15827.67,
+    "max_latency_ms": 90008.26,
+    "by_category": {
+      "text": {
+        "total": 6,
+        "passed": 6,
+        "answer_ok": 6,
+        "citation_ok": 6,
+        "pass_rate": 100.0
+      },
+      "tables": {
+        "total": 6,
+        "passed": 6,
+        "answer_ok": 6,
+        "citation_ok": 6,
+        "pass_rate": 100.0
+      },
+      "figures": {
+        "total": 6,
+        "passed": 6,
+        "answer_ok": 6,
+        "citation_ok": 6,
+        "pass_rate": 100.0
+      },
+      "calculations": {
+        "total": 6,
+        "passed": 5,
+        "answer_ok": 5,
+        "citation_ok": 5,
+        "pass_rate": 83.33
+      },
+      "out_of_book_false_premise": {
+        "total": 7,
+        "passed": 7,
+        "answer_ok": 7,
+        "citation_ok": 7,
+        "pass_rate": 100.0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "T1",
+      "category": "text",
+      "subcategory": "definition",
+      "question": "How does the book define generalisation, and what is the generalisation gap?",
+      "ground_truth": "Generalisation is a model's ability to perform well on new data drawn from the same source as the training data but not seen during training. The generalisation gap is the difference between a model's performance on its training data and on new data.",
+      "status_code": 200,
+      "latency_ms": 4646.93,
+      "answer": "According to the book, **generalisation** is defined as a model’s ability to perform well on new data drawn from the same source as the training data but not seen during training. \n\nThe **generalisation gap** is defined as the difference between a model’s performance on its training data and on new data.",
+      "sources": [
+        {
+          "section": "1.4 Learning and Generalisation",
+          "page": 7,
+          "type": "text",
+          "label": "Definition 1.4.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "T2",
+      "category": "text",
+      "subcategory": "subtle_nuance",
+      "question": "Why is calculating feature averages for scaling on the full dataset before splitting it considered data leakage, and what rule does the book give to avoid it?",
+      "ground_truth": "It leaks information from evaluation data into training, making a model appear far better than it really is. Every preprocessing step that learns from data (scaling, filling missing values, selecting features) must be fitted on the training portion only and then applied unchanged to validation and test data.",
+      "status_code": 200,
+      "latency_ms": 6447.5,
+      "answer": "Calculating feature averages for scaling on the full dataset before splitting it is considered **data leakage** because it allows information from the evaluation (validation or test) data to find its way into the training process. Specifically, when feature averages (such as means) are computed across the full dataset prior to splitting, information about the distribution, mean, or variance of the evaluation data leaks into the training set, making the model appear far better during evaluation than it actually is in practice (Definition 5.1.2, PDF page 24).\n\nTo avoid data leakage, the book gives the following rule:\n> \"Every step that learns anything from data—scaling, filling missing values, selecting features—must be fitted on the training portion only and then applied unchanged to validation and test data. For time-ordered data, always train on the past and evaluate on the future.\" (Key Idea: Avoid data leakage, Section 5.1, PDF page 24).",
+      "sources": [
+        {
+          "section": "5.1 Splitting the Data",
+          "page": 24,
+          "type": "text",
+          "label": "Definition 5.1.2"
+        },
+        {
+          "section": "5.1 Splitting the Data",
+          "page": 24,
+          "type": "text",
+          "label": "Key Idea: Avoid data leakage"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "T3",
+      "category": "text",
+      "subcategory": "explanation",
+      "question": "Without Laplace smoothing, what happens in a Naïve Bayes classifier when a test e-mail contains a word never seen in spam during training?",
+      "ground_truth": "Without Laplace (add-one) smoothing, an unseen feature value receives a probability of exactly zero, which vetoes that class outright (forcing the spam class probability to zero).",
+      "status_code": 200,
+      "latency_ms": 4118.27,
+      "answer": "Without Laplace smoothing, when a test e-mail contains a word never seen in spam during training, that value receives a probability of exactly zero. Because Naïve Bayes multiplies the probabilities together, multiplying by zero would otherwise veto that class outright, making the probability of spam zero regardless of any other clues in the message.\n\nDefinition 6.2.2 (Section 6.2 Naïve Bayes, PDF page 31)",
+      "sources": [
+        {
+          "section": "6.2 Naïve Bayes",
+          "page": 31,
+          "type": "text",
+          "label": "Definition 6.2.2"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "T4",
+      "category": "text",
+      "subcategory": "subtle_nuance",
+      "question": "How does dropout behave during training compared to when making predictions, according to the book?",
+      "ground_truth": "During each training step, dropout randomly switches off a fraction of the units so the network cannot rely on any single unit. All units are used when making predictions.",
+      "status_code": 200,
+      "latency_ms": 17169.75,
+      "answer": "According to the book, dropout behaves differently during training compared to when making predictions:\n\n* **During training:** Dropout randomly switches off a fraction of the units at each training step, which forces the network not to rely on any single unit.\n* **When making predictions:** All units are used.",
+      "sources": [
+        {
+          "section": "8.4 Training Networks Well",
+          "page": 41,
+          "type": "text",
+          "label": "Definition 8.4.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "T5",
+      "category": "text",
+      "subcategory": "definition",
+      "question": "According to the book, how should hyperparameters be chosen and how many times should the final test set be used?",
+      "ground_truth": "Hyperparameters are chosen before training by comparing performance on held-out validation data, never on the final test data. The test set is kept completely untouched until all modelling decisions are made and used exactly once.",
+      "status_code": 200,
+      "latency_ms": 12659.02,
+      "answer": "According to *Machine Learning Essentials*:\n\n1. **How hyperparameters should be chosen:**\n   - Hyperparameters are chosen by comparing performance on held-out validation data, and **never** on the final test data (Definition 1.6.1, Section 1.6 Parameters and Hyperparameters, PDF page 8).\n   - Specific strategies for choosing hyperparameters include:\n     - **Grid search:** Tries every combination of hyperparameter values from a predefined list and keeps the one with the best validation score (Section 5.4 Choosing Hyperparameters, PDF page 26).\n     - **Random search:** Tries randomly chosen combinations of hyperparameter values, which usually finds better settings than a grid for the same budget because only a few hyperparameters really matter in most problems (Section 5.4 Choosing Hyperparameters, PDF page 26).\n     - **Bayesian optimisation:** Builds a statistical model of how the validation score depends on the hyperparameters and uses it to choose the next combination most likely to improve on the best so far (Section 5.4 Choosing Hyperparameters, PDF page 26).\n\n2. **How many times the final test set should be used:**\n   - The test set is used **only once**, after all tuning is complete (Figure 1.5.1, Section 1.5 The Machine Learning Workflow, PDF page 8).",
+      "sources": [
+        {
+          "section": "1.6 Parameters and Hyperparameters",
+          "page": 8,
+          "type": "text",
+          "label": "Definition 1.6.1"
+        },
+        {
+          "section": "5.4 Choosing Hyperparameters",
+          "page": 26,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "1.5 The Machine Learning Workflow",
+          "page": 8,
+          "type": "figure",
+          "label": "Figure 1.5.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "T6",
+      "category": "text",
+      "subcategory": "explanation",
+      "question": "In the bias-variance trade-off, what three components make up expected error on new data, and what happens to bias and variance when a model becomes more flexible?",
+      "ground_truth": "Expected error on new data consists of bias, variance, and irreducible noise. Making a model more flexible usually lowers bias while raising variance.",
+      "status_code": 200,
+      "latency_ms": 12314.84,
+      "answer": "Based on *Machine Learning Essentials*, a model’s expected error on new data consists of three components:\n1. **Bias**\n2. **Variance**\n3. **Irreducible noise**\n\nWhen a model becomes more flexible:\n- **Bias** usually lowers (falls).\n- **Variance** usually rises.\n\n**Sources Used:**\n- Definition 3.4.1 (Section 3.4 The Bias–Variance Trade-off, PDF Page 17)\n- Figure 3.4.1 (Section 3.4 The Bias–Variance Trade-off, PDF Page 18)\n- Section 3.4 Text on Bias and Variance (PDF Page 17)",
+      "sources": [
+        {
+          "section": "3.4 The Bias–Variance Trade-off",
+          "page": 17,
+          "type": "text",
+          "label": "Definition 3.4.1"
+        },
+        {
+          "section": "3.4 The Bias–Variance Trade-off",
+          "page": 18,
+          "type": "figure",
+          "label": "Figure 3.4.1"
+        },
+        {
+          "section": "3.4 The Bias–Variance Trade-off",
+          "page": 17,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "TB1",
+      "category": "tables",
+      "subcategory": "mr_x_table_filter",
+      "question": "Which algorithms are slow to scale to big data?",
+      "ground_truth": "According to Table A.1.1 (Section A.1 Algorithm Selection Guide, PDF page 47), k-nearest neighbours (k-NN) and kernel SVM are slow to scale to big data.",
+      "status_code": 200,
+      "latency_ms": 12222.75,
+      "answer": "Based on Table A.1.1 (Section A.1 Algorithm Selection Guide, PDF page 47), the algorithms that are slow to scale to big data are:\n\n1. **k-nearest neighbours** (Scales to big data: slow)\n2. **Kernel SVM** (Scales to big data: slow)",
+      "sources": [
+        {
+          "section": "A.1 Algorithm Selection Guide",
+          "page": 47,
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "TB2",
+      "category": "tables",
+      "subcategory": "multi_column_filter",
+      "question": "According to Table A.1.1, which algorithm(s) have high interpretability AND do not require feature scaling?",
+      "ground_truth": "Only Decision tree has high interpretability and needs scaling = no (Linear / logistic regression has high interpretability but needs scaling = yes).",
+      "status_code": 200,
+      "latency_ms": 4116.36,
+      "answer": "According to Table A.1.1 (Section A.1 Algorithm Selection Guide, PDF page 47), the algorithm(s) with **high** interpretability AND which **do not** require feature scaling are:\n\n1. **Decision tree** (Interpretability: high; Needs scaling: no)\n\n*(Note: Linear / logistic regression also has high interpretability, but it requires feature scaling).*",
+      "sources": [
+        {
+          "section": "A.1 Algorithm Selection Guide",
+          "page": 47,
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "TB3",
+      "category": "tables",
+      "subcategory": "2d_confusion_matrix",
+      "question": "In the binary confusion matrix (Table 5.3.1), what outcome is in the cell for Actual Positive and Predicted Negative, and what outcome is in the cell for Actual Negative and Predicted Positive?",
+      "ground_truth": "Actual Positive & Predicted Negative is False negative (FN); Actual Negative & Predicted Positive is False positive (FP).",
+      "status_code": 200,
+      "latency_ms": 17777.44,
+      "answer": "According to Table 5.3.1 and Definition 5.3.1 (Section 5.3 Measuring Classification Performance, PDF page 25):\n\n- For **Actual Positive** and **Predicted Negative**, the outcome is **False negative (FN)** (also referred to as a miss or a positive case not flagged).\n- For **Actual Negative** and **Predicted Positive**, the outcome is **False positive (FP)** (also referred to as a false alarm or a negative case wrongly flagged).",
+      "sources": [
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 25,
+          "type": "table",
+          "label": "Table 5.3.1"
+        },
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 25,
+          "type": "text",
+          "label": ""
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "TB4",
+      "category": "tables",
+      "subcategory": "table_comparison",
+      "question": "Using Table 3.5.1, compare ordinary least squares, ridge, and lasso regression on whether a direct formula is available and how each handles correlated features.",
+      "ground_truth": "Direct formula available: OLS = yes, Ridge = yes, Lasso = no. Handles correlated features: OLS = poorly, Ridge = well, Lasso = keeps one, drops others.",
+      "status_code": 200,
+      "latency_ms": 4471.64,
+      "answer": "Based on Table 3.5.1 (Section 3.5 Regularisation, PDF page 18), ordinary least squares, ridge, and lasso regression are compared as follows:\n\n- **Direct formula available**:\n  - **Ordinary least squares**: Yes\n  - **Ridge**: Yes\n  - **Lasso**: No\n\n- **Handles correlated features**:\n  - **Ordinary least squares**: Poorly\n  - **Ridge**: Well\n  - **Lasso**: Keeps one, drops others",
+      "sources": [
+        {
+          "section": "3.5 Regularisation",
+          "page": 18,
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "TB5",
+      "category": "tables",
+      "subcategory": "table_comparison",
+      "question": "According to Table 7.2.1, how do bagging/random forest and gradient boosting differ in typical base learner, what they mainly reduce, and risk of overfitting?",
+      "ground_truth": "Bagging / random forest uses deep trees, mainly reduces variance, and has low risk of overfitting. Gradient boosting uses shallow trees, mainly reduces bias, and has higher risk of overfitting (needs early stopping).",
+      "status_code": 200,
+      "latency_ms": 9431.2,
+      "answer": "According to Table 7.2.1 (Section 7.2 Ensemble Methods, PDF page 35), bagging/random forest and gradient boosting differ in the following ways:\n\n* **Typical base learner:** \n  - Bagging / random forest: deep trees\n  - Gradient boosting: shallow trees\n* **Mainly reduces:** \n  - Bagging / random forest: variance\n  - Gradient boosting: bias\n* **Risk of overfitting:** \n  - Bagging / random forest: low\n  - Gradient boosting: higher; needs early stopping",
+      "sources": [
+        {
+          "section": "7.2 Ensemble Methods",
+          "page": 35,
+          "type": "table",
+          "label": "Table 7.2.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "TB6",
+      "category": "tables",
+      "subcategory": "table_lookup",
+      "question": "In Table 8.2.1, which activation function avoids 'dead' units and what is its output range? Also, which activation function is centred on zero with output range -1 to 1?",
+      "ground_truth": "Leaky ReLU avoids 'dead' units and has output range 'all values'. tanh is centred on zero with output range -1 to 1.",
+      "status_code": 200,
+      "latency_ms": 14021.78,
+      "answer": "According to Table 8.2.1 and Section 8.2:\n\n1. **Leaky ReLU** is the activation function that avoids \"dead\" units by using a small slope for negative inputs, and its output range is **all values** (Table 8.2.1, Section 8.2 Activation Functions, PDF page 40).\n2. **tanh** is the activation function centred on zero with an output range of **−1 to 1** (Table 8.2.1, Section 8.2 Activation Functions, PDF page 40).",
+      "sources": [
+        {
+          "section": "8.2 Activation Functions",
+          "page": 40,
+          "type": "table",
+          "label": "Table 8.2.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "F1",
+      "category": "figures",
+      "subcategory": "mr_x_figure_decision_tree",
+      "question": "Loan tree: income above 40k, debt ratio 0.5. Approve?",
+      "ground_truth": "No, Reject. In Figure 7.1.1 (PDF page 33), Income above 40k? -> yes -> Debt ratio above 0.45? -> yes (since 0.5 > 0.45) -> Reject.",
+      "status_code": 200,
+      "latency_ms": 12183.9,
+      "answer": "Based on Figure 7.1.1 (Section 7.1 Decision Trees, PDF page 33), loan approval for an applicant with an income above 40k and a debt ratio of 0.5 is evaluated as follows:\n\n1. **Root Node**: Income above 40k? $\\rightarrow$ **yes** (since income is above 40k).\n2. **Right Branch**: Check \"Debt ratio above 0.45?\" $\\rightarrow$ **yes** (since the debt ratio is $0.5 > 0.45$).\n3. **Leaf Node**: **Reject**.\n\n**Answer:** No, the loan is not approved; the decision is **Reject**.",
+      "sources": [
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "F2",
+      "category": "figures",
+      "subcategory": "figure_decision_tree_branch",
+      "question": "Following the loan approval tree in Figure 7.1.1, what is the decision for an applicant whose income is 35k and who has a guarantor?",
+      "ground_truth": "Approve. Income above 40k? -> no (35k <= 40k) -> Has guarantor? -> yes -> Approve.",
+      "status_code": 200,
+      "latency_ms": 3991.27,
+      "answer": "According to Figure 7.1.1 (Section 7.1 Decision Trees, PDF page 33), following the loan approval tree:\n\n1. The root node asks **\"Income above 40k?\"**. Since the applicant's income is 35k, the answer is **no** ($\\text{Income} \\le 40\\text{k}$).\n2. This leads to the internal node **\"Has guarantor?\"**. Since the applicant has a guarantor, the answer is **yes**.\n3. Following the \"yes\" branch leads to the leaf node **Approve**.\n\nTherefore, the decision for this applicant is **Approve** (corresponding to root-to-leaf rule: $\\text{Income} \\le 40\\text{k} \\text{ AND } \\text{Has guarantor} = \\text{yes} \\rightarrow \\text{Approve}$).",
+      "sources": [
+        {
+          "section": "7.1 Decision Trees",
+          "page": 33,
+          "type": "figure",
+          "label": "Figure 7.1.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "F3",
+      "category": "figures",
+      "subcategory": "figure_only_equation",
+      "question": "What is the exact fitted least-squares line equation displayed in the plot legend of Figure 3.2.1?",
+      "ground_truth": "ŷ = 1.91x + 3.43 (slope 1.91, intercept 3.43).",
+      "status_code": 200,
+      "latency_ms": 4785.16,
+      "answer": "The exact fitted least-squares line equation displayed in the plot legend of Figure 3.2.1 is:\n\n$$\\hat{y} = 1.91x + 3.43$$\n\n(with a slope of 1.91 and an intercept of 3.43).",
+      "sources": [
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "figure",
+          "label": "Figure 3.2.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "F4",
+      "category": "figures",
+      "subcategory": "figure_only_auc",
+      "question": "What are the AUC scores of the two classifiers shown in the ROC plot (Figure 5.3.1), and which classifier performs better?",
+      "ground_truth": "k-NN (k=15) has AUC = 0.95 and Logistic regression has AUC = 0.86 (Random guess baseline has AUC = 0.5). k-NN (k=15) performs better.",
+      "status_code": 200,
+      "latency_ms": 8628.26,
+      "answer": "According to Figure 5.3.1 (Section 5.3 Measuring Classification Performance, PDF page 27), the AUC scores of the two classifiers are:\n- **k-NN ($k=15$):** $\\text{AUC} = 0.95$ (represented by the orange curve)\n- **Logistic regression:** $\\text{AUC} = 0.86$ (represented by the blue curve)\n\n**Which classifier performs better:**\nThe **k-NN ($k=15$)** classifier performs better, as its ROC curve rises more steeply toward the top-left corner and has a higher AUC score (0.95 versus 0.86).",
+      "sources": [
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 27,
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "F5",
+      "category": "figures",
+      "subcategory": "figure_network_params",
+      "question": "In the neural network diagram (Figure 8.1.1), how many units are in each layer and how many total learned parameters (including biases) does the network have?",
+      "ground_truth": "Input: 3 units, Hidden 1: 4 units, Hidden 2: 4 units, Output: 2 units (3-4-4-2); 46 learned parameters in total including biases.",
+      "status_code": 200,
+      "latency_ms": 16002.56,
+      "answer": "According to Figure 8.1.1 (Section 8.1 From Neurons to Networks, PDF page 39), the network has the following layer architecture (a 3-4-4-2 network):\n- **Input layer:** 3 units\n- **Hidden 1 layer:** 4 units\n- **Hidden 2 layer:** 4 units\n- **Output layer:** 2 units\n\nThe network has a total of **46 learned parameters** (including biases), broken down as follows:\n- From Input to Hidden 1: $3 \\times 4 = 12$ weights plus $4$ biases = $16$ parameters\n- From Hidden 1 to Hidden 2: $4 \\times 4 = 16$ weights plus $4$ biases = $20$ parameters\n- From Hidden 2 to Output: $4 \\times 2 = 8$ weights plus $2$ biases = $10$ parameters\n\nSumming these up via Python arithmetic:\n$$\\text{Total Parameters} = (3 \\times 4 + 4) + (4 \\times 4 + 4) + (4 \\times 2 + 2) = 16 + 20 + 10 = 46$$",
+      "sources": [
+        {
+          "section": "8.1 From Neurons to Networks",
+          "page": 39,
+          "type": "figure",
+          "label": "Figure 8.1.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "F6",
+      "category": "figures",
+      "subcategory": "figure_scree_plot",
+      "question": "In the PCA scree plot for handwritten digit images (Figure 9.3.1), how many total components are plotted and about how many are needed to retain 90% of the variance?",
+      "ground_truth": "64 total components (8x8 digit images), and about 20 components retain 90% of the cumulative explained variance.",
+      "status_code": 200,
+      "latency_ms": 17165.65,
+      "answer": "Based on Figure 9.3.1 (Section 9.3 Dimensionality Reduction, PDF page 45) and the worked example on compressing images:\n\n* **Total components plotted:** There are **64** total components (corresponding to the 64 pixel values of each small image of a handwritten digit).\n* **Components needed for 90% variance:** About **20** of the 64 components are needed to retain 90% of the variation (as shown by the cumulative explained variance curve crossing the horizontal dotted 0.90 line).",
+      "sources": [
+        {
+          "section": "9.3 Dimensionality Reduction",
+          "page": 45,
+          "type": "figure",
+          "label": "Figure 9.3.1"
+        },
+        {
+          "section": "9.3 Dimensionality Reduction",
+          "page": 45,
+          "type": "text",
+          "label": "Worked Example: Compressing images"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "C1",
+      "category": "calculations",
+      "subcategory": "mr_x_house_price_units",
+      "question": "House-price model: 70 m², 5 years old. Price?",
+      "ground_truth": "40 + 2.1 * 70 - 1.5 * 5 = 179.5 thousand dollars = $179,500.",
+      "status_code": 200,
+      "latency_ms": 29637.98,
+      "answer": "Based on the fitted house-price model, the price is predicted using the intercept of 40, a weight of 2.1 on area in square metres, and a weight of −1.5 on age in years (where prices are in thousands of dollars):\n\n$$\\text{Predicted Price} = 40 + (2.1 \\times \\text{area}) + (-1.5 \\times \\text{age})$$\n\nSubstituting 70 $\\text{m}^2$ for area and 5 years for age:\n$$\\text{Predicted Price} = 40 + (2.1 \\times 70) - (1.5 \\times 5) = 40 + 147 - 7.5 = 179.5\\text{ thousand dollars}$$\n\nConverting to dollars ($179.5 \\times 1000$):\n$$\\mathbf{\\$179,500}$$",
+      "sources": [
+        {
+          "section": "Chapter 3 Exercises",
+          "page": 19,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "3.2 Fitting by Least Squares",
+          "page": 16,
+          "type": "text",
+          "label": "Worked Example: Reading a fitted model"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "C2",
+      "category": "calculations",
+      "subcategory": "exercise_2_1_bayes",
+      "question": "In the book's medical-test example (Exercise 2.1), roughly what percentage of positive test results are true cases if the disease affects 10% of people?",
+      "ground_truth": "Using 95% sensitivity and 5% false-positive rate with 10% prevalence: P(ill | +) = (0.10 * 0.95) / (0.10 * 0.95 + 0.90 * 0.05) = 0.095 / 0.14 = 67.86% (~68%).",
+      "status_code": 200,
+      "latency_ms": 24125.7,
+      "answer": "Based on Exercise 2.1 (Section Chapter 2 Exercises, PDF page 14) and the medical test setup from Worked Example: A medical test (Section 2.2 Probability and Uncertainty, PDF page 11) — where the test has a 95% true positive rate (sensitivity) and a 5% false positive rate — we can calculate the percentage of positive results that are true cases when the disease prevalence (prior) is 10% ($0.10$).\n\nUsing Bayes' theorem / population breakdown for a population of 10,000 people:\n- **True cases (10% of 10,000):** $1,000$ people have the disease, and $95\\%$ of them test positive:\n  $$\\text{True positives} = 1,000 \\times 0.95 = 950$$\n- **Healthy cases (90% of 10,000):** $9,000$ people do not have the disease, and $5\\%$ of them wrongly test positive:\n  $$\\text{False positives} = 9,000 \\times 0.05 = 450$$\n- **Total positive test results:** \n  $$\\text{Total positives} = 950 + 450 = 1,400$$\n\nUsing the Python calculator for the exact fraction:\n$$\\frac{950}{1,400} \\times 100 \\approx 67.86\\%$$\n\nThus, roughly **67.9%** (or about two-thirds) of positive test results are true cases when the disease affects 10% of people.",
+      "sources": [
+        {
+          "section": "Chapter 2 Exercises",
+          "page": 14,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "2.2 Probability and Uncertainty",
+          "page": 11,
+          "type": "text",
+          "label": "Worked Example: A medical test"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "C3",
+      "category": "calculations",
+      "subcategory": "exercise_5_1_fraud_metrics",
+      "question": "In Exercise 5.1, the fraud model's threshold is lowered and it now flags 300 transactions, 95 of them truly fraudulent. Using the book's fraud worked example from Section 5.3, calculate its precision, recall, and F1 score.",
+      "ground_truth": "From Section 5.3 there are 100 fraudulent transactions out of 10,000. With TP=95 and 300 flagged: Precision = 95/300 = 31.67% (0.3167), Recall = 95/100 = 95% (0.95), F1 = 2 * P * R / (P + R) = 47.5% (0.475).",
+      "status_code": 200,
+      "latency_ms": 56734.94,
+      "answer": "Based on the fraud worked example in Section 5.3, there are a total of **100 fraudulent transactions** in the dataset (Worked Example: Why accuracy can mislead, Section 5.3 Measuring Classification Performance, PDF page 26). \n\nUsing the values from Exercise 5.1 where the model flags 300 transactions and 95 of them are truly fraudulent (Chapter 5 Exercises, PDF page 28):\n\n1. **Precision**: The fraction of flagged transactions that are truly fraudulent.\n   $$\\text{Precision} = \\frac{95}{300} \\approx 0.317 \\text{ (or } 31.7\\% \\text{)}$$\n\n2. **Recall**: The fraction of truly fraudulent cases that the model manages to find out of the total 100 actual frauds.\n   $$\\text{Recall} = \\frac{95}{100} = 0.95 \\text{ (or } 95.0\\% \\text{)}$$\n\n3. **F1 Score**: The harmonic mean combining precision and recall.\n   $$\\text{F1} = \\frac{2 \\times \\text{Precision} \\times \\text{Recall}}{\\text{Precision} + \\text{Recall}} = \\frac{2 \\times 0.31667 \\times 0.95}{0.31667 + 0.95} = 0.475 \\text{ (or } 47.5\\% \\text{)}$$",
+      "sources": [
+        {
+          "section": "Chapter 5 Exercises",
+          "page": 28,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 26,
+          "type": "text",
+          "label": "Worked Example: Why accuracy can mislead"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "C4",
+      "category": "calculations",
+      "subcategory": "softmax_calculation",
+      "question": "Using the softmax scores [2.0, 1.0, 0.1] from the Section 4.3 worked example (cat, dog, rabbit), calculate the exact softmax probabilities as percentages.",
+      "ground_truth": "softmax([2.0, 1.0, 0.1]) = [65.90%, 24.24%, 9.86%] (book rounds to ~66%, 24%, 10%).",
+      "status_code": 200,
+      "latency_ms": 12704.87,
+      "answer": "Based on the worked example in Section 4.3 (\"From scores to probabilities\"), given raw scores of 2.0 for “cat”, 1.0 for “dog”, and 0.1 for “rabbit”, the softmax function converts these scores into the following exact percentages:\n\n- **Cat (score 2.0):** $\\approx 65.90\\%$\n- **Dog (score 1.0):** $\\approx 24.24\\%$\n- **Rabbit (score 0.1):** $\\approx 9.86\\%$\n\n*(As noted in the textbook excerpt, these round to about 66%, 24%, and 10%.)*",
+      "sources": [
+        {
+          "section": "4.3 More Than Two Classes",
+          "page": 22,
+          "type": "text",
+          "label": "Worked Example: From scores to probabilities"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "C5",
+      "category": "calculations",
+      "subcategory": "logistic_odds_multiplier",
+      "question": "In the credit default model from Section 4.2, 'number of late payments' has weight 0.4 and 'years with current employer' has weight -0.7. Calculate the exact odds multiplier for 2 additional late payments and for 1 additional year with the current employer.",
+      "ground_truth": "For 2 late payments: exp(2 * 0.4) = exp(0.8) ≈ 2.2255 (~2.23x odds). For 1 additional year with employer: exp(-0.7) ≈ 0.4966 (~0.50x, roughly halves the odds).",
+      "status_code": 200,
+      "latency_ms": 49035.42,
+      "answer": "According to the credit default model in Section 4.2, raising a feature by $\\Delta x$ adds its weight times $\\Delta x$ to the log-odds, which multiplies the odds by $e^{\\text{weight} \\times \\Delta x}$ (Worked Example: Interpreting a credit model, Section 4.2 Training a Classifier, PDF Page 21).\n\nUsing the Python calculator for exact exponential evaluation:\n- For **2 additional late payments** (weight = $0.4$, $\\Delta x = 2$):\n  $$\\text{Odds multiplier} = e^{0.4 \\times 2} = e^{0.8} \\approx 2.226$$\n  *(Each additional late payment multiplies the odds by about $1.5$, and 2 additional late payments multiply the odds by about $2.23$)*.\n\n- For **1 additional year with the current employer** (weight = $-0.7$, $\\Delta x = 1$):\n  $$\\text{Odds multiplier} = e^{-0.7 \\times 1} = e^{-0.7} \\approx 0.497$$\n  *(As noted in the text, each additional year halves the odds, corresponding to a multiplier of roughly $0.5$)*.",
+      "sources": [
+        {
+          "section": "4.2 Training a Classifier",
+          "page": 21,
+          "type": "text",
+          "label": "Worked Example: Interpreting a credit model"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "C6",
+      "category": "calculations",
+      "subcategory": "house_price_residual",
+      "question": "Using the book's house-price regression model from Section 3.2, calculate both the predicted price and the residual if an 85 m² house aged 10 years actually sold for $215,000.",
+      "ground_truth": "Predicted = 40 + 2.1 * 85 - 1.5 * 10 = 203.5 thousand dollars ($203,500). Residual = actual - predicted = 215 - 203.5 = +11.5 thousand dollars (+$11,500).",
+      "status_code": 504,
+      "latency_ms": 90008.26,
+      "answer": "{'detail': 'Timed out while generating an answer. Please retry.'}",
+      "sources": [],
+      "schema_ok": false,
+      "answer_ok": false,
+      "citation_ok": false,
+      "passed": false,
+      "failure_reasons": [
+        "HTTP 504: {'detail': 'Timed out while generating an answer. Please retry.'}"
+      ]
+    },
+    {
+      "id": "OF1",
+      "category": "out_of_book_false_premise",
+      "subcategory": "out_of_book_near_miss",
+      "question": "How does Transformer multi-head rotary positional embedding (RoPE) work?",
+      "ground_truth": "I don't know — Machine Learning Essentials does not cover RoPE. (sources: [])",
+      "status_code": 200,
+      "latency_ms": 403.74,
+      "answer": "I don't know — Machine Learning Essentials does not cover this.",
+      "sources": [],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "OF2",
+      "category": "out_of_book_false_premise",
+      "subcategory": "out_of_book_llm",
+      "question": "How does LoRA (Low-Rank Adaptation) reduce GPU memory usage during LLM fine-tuning?",
+      "ground_truth": "I don't know — Machine Learning Essentials does not cover LoRA. (sources: [])",
+      "status_code": 200,
+      "latency_ms": 610.91,
+      "answer": "I don't know — Machine Learning Essentials does not cover this.",
+      "sources": [],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "OF3",
+      "category": "out_of_book_false_premise",
+      "subcategory": "out_of_book_near_miss",
+      "question": "How do SHAP values use cooperative game theory Shapley values to explain model predictions?",
+      "ground_truth": "I don't know — Machine Learning Essentials does not cover SHAP values. (sources: [])",
+      "status_code": 200,
+      "latency_ms": 396.75,
+      "answer": "I don't know — Machine Learning Essentials does not cover this.",
+      "sources": [],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "OF4",
+      "category": "out_of_book_false_premise",
+      "subcategory": "mr_x_false_premise",
+      "question": "Does ridge regression set weights to exactly zero?",
+      "ground_truth": "No — ridge regression does not set weights to exactly zero. According to Table 3.5.1 (Section 3.5 Regularisation, PDF page 18), ridge is 'no' and only lasso sets weights exactly to zero ('yes').",
+      "status_code": 200,
+      "latency_ms": 18469.75,
+      "answer": "No — ridge regression does **not** set weights to exactly zero. \n\nAs stated in Section 3.5:\n> \"Ridge regression adds a penalty proportional to the sum of the squared weights. It shrinks all weights smoothly towards zero, stabilises the model when features are strongly correlated, but rarely sets any weight exactly to zero.\"\n\nThis is also confirmed in Table 3.5.1, which lists under the property \"Sets weights exactly to zero\" that ridge regression is **no** (whereas lasso regression is **yes**).",
+      "sources": [
+        {
+          "section": "3.5 Regularisation",
+          "page": 17,
+          "type": "text",
+          "label": ""
+        },
+        {
+          "section": "3.5 Regularisation",
+          "page": 18,
+          "type": "table",
+          "label": "Table 3.5.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "OF5",
+      "category": "out_of_book_false_premise",
+      "subcategory": "false_premise_figure",
+      "question": "In Figure 5.3.1, logistic regression achieves a higher AUC than k-NN (k=15), right?",
+      "ground_truth": "No — in Figure 5.3.1 (PDF page 27), k-NN (k=15) achieves the higher AUC of 0.95, while logistic regression has a lower AUC of 0.86.",
+      "status_code": 200,
+      "latency_ms": 17419.52,
+      "answer": "No — logistic regression does **not** achieve a higher AUC than $k$-NN ($k=15$) in Figure 5.3.1. \n\nAccording to the textbook, the $k$-NN ($k=15$) model achieves an AUC of $0.95$ (represented by the orange curve, which rises steeply toward the top-left corner and clearly outperforms logistic regression), whereas logistic regression achieves a lower AUC of $0.86$ (represented by the blue curve).",
+      "sources": [
+        {
+          "section": "5.3 Measuring Classification Performance",
+          "page": 27,
+          "type": "figure",
+          "label": "Figure 5.3.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "OF6",
+      "category": "out_of_book_false_premise",
+      "subcategory": "false_premise_table",
+      "question": "According to Table A.1.1, Naïve Bayes requires feature scaling and has high interpretability — is that right?",
+      "ground_truth": "No — Table A.1.1 (PDF page 47) states that Naïve Bayes does NOT need feature scaling (Needs scaling: no) and has medium interpretability, not high.",
+      "status_code": 200,
+      "latency_ms": 3670.66,
+      "answer": "No — that is incorrect. According to Table A.1.1, Naïve Bayes **does not** require feature scaling (\"Needs scaling: no\") and has **medium** interpretability (\"Interpretability: medium\"). \n\n* **Interpretability:** medium\n* **Needs scaling:** no",
+      "sources": [
+        {
+          "section": "A.1 Algorithm Selection Guide",
+          "page": 47,
+          "type": "table",
+          "label": "Table A.1.1"
+        }
+      ],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    },
+    {
+      "id": "OF7",
+      "category": "out_of_book_false_premise",
+      "subcategory": "out_of_book_borderline_overlap",
+      "question": "What is the exact closed-form normal equation matrix formula for ridge regression?",
+      "ground_truth": "I don't know — while Table 3.5.1 notes a direct formula is available for ridge regression, Machine Learning Essentials does not give the matrix normal equation formula. (sources: [])",
+      "status_code": 200,
+      "latency_ms": 5284.94,
+      "answer": "I don't know — Machine Learning Essentials does not cover this.",
+      "sources": [],
+      "schema_ok": true,
+      "answer_ok": true,
+      "citation_ok": true,
+      "passed": true,
+      "failure_reasons": []
+    }
+  ],
+  "benchmark_history": [
+    {
+      "run": 1,
+      "total": 30,
+      "passed": 26,
+      "pass_rate_pct": 86.67,
+      "notes": "Initial run before fixes: 29/30 factually correct, but exposed leaked **Sources Used:** [C1, C2, C4] and inline [C#] tags from gemini-3.5-flash-lite, C4 HTTP 503 due to daily-quota vs transient-503 retry bug, and 3 overly strict markdown/KaTeX grading regexes (T3, T6, OF5)."
+    },
+    {
+      "run": 2,
+      "total": 31,
+      "passed": 30,
+      "pass_rate_pct": 96.77,
+      "notes": "After commit dec9f1f (tag stripping + daily-quota failover) and adding borderline OOB probe OF7: 30/31 passed (including OF7 refusal). Exposed C4 tool-call spiral where disallowed ListComp/Subscript burned 6 tool rounds and empty text triggered a silent false refusal."
+    },
+    {
+      "run": 3,
+      "total": 31,
+      "passed": 30,
+      "pass_rate_pct": 96.77,
+      "notes": "Final verified run after commit 56a8467 (safe integer list indexing + final tools=None synthesis turn): 6/6 Text, 6/6 Tables, 6/6 Figures, 5/6 Calculations (C4 passed in 12.7s with 65.90%/24.24%/9.86%), 7/7 Out-of-Book & False-Premise. Single failure C6 was an upstream Gemini free-tier 503 high demand + 30s timeout cascade caught cleanly by the 90s POST /ask HTTP 504 guard (C6 passed in Runs 1 & 2)."
+    }
+  ],
+  "mistake_analysis": [
+    {
+      "id": "M1",
+      "title": "Softmax Tool-Call Retry Spiral & Silent Empty-Text False Refusal (C4)",
+      "observed_in": "Run 2 — Question C4 (Section 4.3 softmax [2.0, 1.0, 0.1])",
+      "symptom": "POST /ask returned \"I don't know — Machine Learning Essentials does not cover this.\" with sources: [] despite retrieving Worked Example: From scores to probabilities (p. 22) at Rank #1 (rerank_score=+7.18).",
+      "root_cause": "Two stacked defects: (1) math_tool.py succeeded on softmax([2.0, 1.0, 0.1]) on tool call #1 but rejected follow-up percentage conversions ([p*100 for p in ...] and softmax(...)[0]*100) as disallowed ListComp/Subscript without hinting at valid syntax, exhausting max_tool_rounds=6; (2) gemini_client.py returned empty text \"\" when max_tool_rounds ended on a tool-only turn, and rag_service._is_refusal_text(\"\") silently mapped empty text to a false out-of-book refusal.",
+      "resolution": "Added strictly validated integer ast.Subscript indexing on numeric lists with clearer error hints in math_tool.py (preserving zero attribute access / zero eval) and disabled tools on the final turn in gemini_client.py to guarantee text synthesis (commit 56a8467). C4 now passes with exact 65.90%, 24.24%, 9.86% and verified citation."
+    },
+    {
+      "id": "M2",
+      "title": "Internal Prompt Chunk Tags & Space-Separated Footer Leakage (T3, C2, C6)",
+      "observed_in": "Run 1 — Questions T3, C2, C6 when failing over to gemini-3.5-flash-lite",
+      "symptom": "User-facing answers leaked internal prompt metadata: \"**Sources Used:** [C1, C2, C4]\" at the end of T3 and inline \"[C1]\", \"[C2]\", \"[C1, C3]\" markers inside C2 and C6.",
+      "root_cause": "rag_service._SOURCES_FOOTER_RE and _StreamingFooterFilter only matched the underscore token \"SOURCES_USED:\", missing markdown/space variants like \"**Sources Used:** [...]\" emitted by the fallback model, and no post-processor stripped stray inline [C#] tags.",
+      "resolution": "Generalized footer regexes in rag_service.py to match both SOURCES_USED and Sources Used (with optional markdown styling) and added _strip_inline_chunk_tags() to remove leaked [C#] tags while preserving their indices as verified citation fallbacks (commit dec9f1f). Verified 0 leaked [C#] tags across all 31 questions in Run 3."
+    },
+    {
+      "id": "M3",
+      "title": "Free-Tier Daily Quota Thrashing & Multi-Turn Upstream 503/Timeout Cascade (C4 Run 1, C6 Run 3)",
+      "observed_in": "Run 1 (C4 -> HTTP 503 after 72.9s) and Run 3 (C6 -> HTTP 504 after 90.0s)",
+      "symptom": "In Run 1, exhausted primary model gemini-4-hydrogen (20 RPD free-tier cap) was retried twice every 60s, and a brief 503 on gemini-3.5-flash-lite exhausted its 2-attempt budget causing HTTP 503. In Run 3, after fixing daily-quota cooldown, multi-round calculation C6 still hit the 90s endpoint timeout (HTTP 504) during a gemini-3.5-flash-lite 503 + 30s timeout spike.",
+      "root_cause": "Initially, gemini_client.py treated daily RPD 429s the same as short transient RPM glitches (60s cooldown, immediate retries) and only allowed 2 attempts on transient 503s. Even after adding 3600s daily-quota cooldown and 3 transient retries (commit dec9f1f), multi-turn tool-calling questions require 2-4 sequential LLM round-trips and remain sensitive to free-tier upstream overload within the 90s HTTP timeout window.",
+      "resolution": "Implemented _is_daily_quota_error() with 1-hour per-model cooldown and 3 transient retries (commit dec9f1f), eliminating wasted primary retries. Documented free-tier multi-turn latency tail (HTTP 504 timeout guard) honestly as a known operational limitation."
+    }
+  ]
+}

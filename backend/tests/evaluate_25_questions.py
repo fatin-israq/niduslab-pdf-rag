@@ -142,8 +142,7 @@ BENCHMARK_CASES: list[EvalCase] = [
         ),
         ground_truth=(
             "Without Laplace (add-one) smoothing, an unseen feature value receives a probability "
-            "of exactly zero, which vetoes that class outright. Laplace smoothing adds a small "
-            "imaginary count to every feature value in every class before calculating probabilities."
+            "of exactly zero, which vetoes that class outright (forcing the spam class probability to zero)."
         ),
         expected_citations=(
             ExpectedCitation("6.2 Naïve Bayes", 31, "text", "Definition 6.2.2"),
@@ -151,8 +150,7 @@ BENCHMARK_CASES: list[EvalCase] = [
         ),
         required_pattern_groups=(
             (r"zero|0\b",),
-            (r"veto|eliminat|rule\s+out|zeroes?\s+out|probability\s+of\s+(?:exactly\s+)?zero",),
-            (r"small\s+imaginary\s+count|add-one|adds?\s+(?:a\s+)?(?:small|one|1)",),
+            (r"veto|eliminat|rule\s+out|zeroes?\s+out|becomes?\s+zero|probability\s+of\s+(?:exactly\s+)?zero",),
         ),
     ),
     EvalCase(
@@ -218,7 +216,8 @@ BENCHMARK_CASES: list[EvalCase] = [
             (r"bias",),
             (r"variance",),
             (r"irreducible\s+noise",),
-            (r"(?:lower|reduc|decreas)\w*\s+bias.*(?:rais|increas)\w*\s+variance|bias\s+(?:drops|falls|decreases).*variance\s+(?:rises|increases)",),
+            (r"(?:lower|reduc|decreas|drop|fall)\w*\s+\*{0,2}bias|bias\*{0,2}\s+(?:usually\s+)?(?:lower|drop|fall|decreas|reduc)",),
+            (r"(?:rais|increas|ris)\w*\s+\*{0,2}variance|variance\*{0,2}\s+(?:usually\s+)?(?:rais|ris|increas)",),
         ),
     ),
     # =========================================================================
@@ -662,7 +661,7 @@ BENCHMARK_CASES: list[EvalCase] = [
         required_pattern_groups=(
             (r"0\.95",),
             (r"0\.86",),
-            (r"k-?nn",),
+            (r"\$?k\$?-?nn",),
         ),
         expect_false_premise_refutation=True,
     ),
@@ -687,6 +686,19 @@ BENCHMARK_CASES: list[EvalCase] = [
             (r"does\s+not\s+need\s+(?:feature\s+)?scaling|needs\s+scaling.*no|not\s+require.*scaling|no\s+scaling",),
         ),
         expect_false_premise_refutation=True,
+    ),
+    EvalCase(
+        id="OF7",
+        category="out_of_book_false_premise",
+        subcategory="out_of_book_borderline_overlap",
+        question=(
+            "What is the exact closed-form normal equation matrix formula for ridge regression?"
+        ),
+        ground_truth=(
+            "I don't know — while Table 3.5.1 notes a direct formula is available for ridge "
+            "regression, Machine Learning Essentials does not give the matrix normal equation formula. (sources: [])"
+        ),
+        expect_refusal=True,
     ),
 ]
 
@@ -790,6 +802,11 @@ def evaluate_case_response(
 
     answer_ok = True
     citation_ok = True
+
+    # Ensure internal prompt markers never leak into user-facing answers
+    if re.search(r"\[C\d+(?:\s*,\s*C\d+)*\]|SOURCES_USED\s*:", answer, re.IGNORECASE):
+        answer_ok = False
+        failures.append("Leaked internal chunk tag ([C#]) or SOURCES_USED footer in answer.")
 
     if case.expect_refusal:
         if not any(pat.search(answer) for pat in REFUSAL_PATTERNS):

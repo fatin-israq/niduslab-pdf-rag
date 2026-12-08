@@ -465,9 +465,9 @@ niduslab-pdf-rag/
 - [x] Verify light/dark mode responsiveness and full end-to-end flow in browser.
 
 ### Phase 6 — 25-Question Evaluation Suite & Error Analysis
-- [ ] Author `backend/tests/evaluate_25_questions.py` with **25+ curated ground-truth questions** (at least 5 each for: Text, Tables, Figures, Calculations, Out-of-Book / False-Premise).
-- [ ] Run the full evaluation against `POST /ask`, inspect every answer and cited `(section, page, type, label)` tuple, and iterate on extraction/prompt gaps until accuracy is maximized.
-- [ ] Document **3 real mistakes** observed during development/testing and their exact root causes for `TEST_REPORT.md` and `AI_USAGE.md`.
+- [x] Author `backend/tests/evaluate_25_questions.py` with **25+ curated ground-truth questions** (at least 5 each for: Text, Tables, Figures, Calculations, Out-of-Book / False-Premise).
+- [x] Run the full evaluation against `POST /ask`, inspect every answer and cited `(section, page, type, label)` tuple, and iterate on extraction/prompt gaps until accuracy is maximized.
+- [x] Document **3 real mistakes** observed during development/testing and their exact root causes for `TEST_REPORT.md` and `AI_USAGE.md`.
 
 ### Phase 7 — Dockerization & Final NidusLab Deliverables
 - [ ] Create `backend/Dockerfile`, `frontend/Dockerfile`, and `docker-compose.yml` and verify clean startup via `docker compose up --build`.
