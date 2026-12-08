@@ -433,11 +433,11 @@ niduslab-pdf-rag/
 ## 8. Phased Implementation Checklist
 
 ### Phase 1 — Environment Setup & 48-Page PDF Extraction
-- [ ] Create `.gitignore`, `.env.example`, and Python virtual environment with `fastapi`, `uvicorn`, `google-genai>=3.5.0`, `pymupdf`, `pdfplumber`, `pillow`, `fastembed`, `faiss-cpu`, `rank-bm25`, `supabase`, `pydantic-settings`, `pytest`, `httpx`.
-- [ ] Build `pdf_parser.py` to parse all 48 pages with exact `(chapter, section, pdf_page)` tracking, keeping definitions, key ideas, formulas, and worked examples intact.
-- [ ] Build `table_extractor.py` and verify all **15 tables** (`Table 1.2.1` through `Table A.1.1`, especially nested `Table 5.3.1`), saving GFM Markdown, row summaries, and 300-DPI PNG crops.
-- [ ] Build `figure_extractor.py` to detect vector drawing bounding boxes and crop all **18 figures** (`Figure 1.5.1` through `Figure 9.3.1`) at 300 DPI.
-- [ ] Run `scripts/describe_figures.py` using `gemini-4-hydrogen` (`google-genai`) and manually verify all 18 descriptions in `backend/data/figure_descriptions.json` against the cropped PNGs.
+- [x] Create `.gitignore`, `.env.example`, and Python virtual environment with `fastapi`, `uvicorn`, `google-genai>=3.5.0`, `pymupdf`, `pdfplumber`, `pillow`, `fastembed`, `faiss-cpu`, `rank-bm25`, `supabase`, `pydantic-settings`, `pytest`, `httpx`.
+- [x] Build `pdf_parser.py` to parse all 48 pages with exact `(chapter, section, pdf_page)` tracking, keeping definitions, key ideas, formulas, and worked examples intact.
+- [x] Build `table_extractor.py` and verify all **15 tables** (`Table 1.2.1` through `Table A.1.1`, especially nested `Table 5.3.1`), saving GFM Markdown, row summaries, and 300-DPI PNG crops.
+- [x] Build `figure_extractor.py` to detect vector drawing bounding boxes and crop all **18 figures** (`Figure 1.5.1` through `Figure 9.3.1`) at 300 DPI.
+- [x] Run `scripts/describe_figures.py` using `gemini-4-hydrogen` (`google-genai`) and manually verify all 18 descriptions in `backend/data/figure_descriptions.json` against the cropped PNGs.
 
 ### Phase 2 — Structure-Aware Chunking & Hybrid Retrieval
 - [ ] Implement `chunker.py` ensuring zero split tables, figures, formulas, definitions, or worked examples, and `~450`-token section-bounded prose chunks with contextual headers.
