@@ -440,10 +440,10 @@ niduslab-pdf-rag/
 - [x] Run `scripts/describe_figures.py` using `gemini-4-hydrogen` (`google-genai`) and manually verify all 18 descriptions in `backend/data/figure_descriptions.json` against the cropped PNGs.
 
 ### Phase 2 — Structure-Aware Chunking & Hybrid Retrieval
-- [ ] Implement `chunker.py` ensuring zero split tables, figures, formulas, definitions, or worked examples, and `~450`-token section-bounded prose chunks with contextual headers.
-- [ ] Implement `indexer.py` using `fastembed` (`BAAI/bge-small-en-v1.5`) + `faiss-cpu` + `rank-bm25`, persisting index artifacts to `backend/data/`.
-- [ ] Implement `hybrid_search.py` with RRF fusion, explicit regex label boosting (`Table X.Y.Z`, `Figure X.Y.Z`, `Section X.Y`), and `Xenova/ms-marco-MiniLM-L-6-v2` reranking.
-- [ ] Verify top-3 retrieval recall on all 4 of Mr. X's disaster questions + sample formula/definition queries.
+- [x] Implement `chunker.py` ensuring zero split tables, figures, formulas, definitions, or worked examples, and `~450`-token section-bounded prose chunks with contextual headers.
+- [x] Implement `indexer.py` using `fastembed` (`BAAI/bge-small-en-v1.5`) + `faiss-cpu` + `rank-bm25`, persisting index artifacts to `backend/data/`.
+- [x] Implement `hybrid_search.py` with RRF fusion, explicit regex label boosting (`Table X.Y.Z`, `Figure X.Y.Z`, `Section X.Y`), and `Xenova/ms-marco-MiniLM-L-6-v2` reranking.
+- [x] Verify top-3 retrieval recall on all 4 of Mr. X's disaster questions + sample formula/definition queries.
 
 ### Phase 3 — Sandboxed Python Math Tool & Grounded Gemini RAG Agent
 - [ ] Read `gemini-api-dev` skill & Gemini MCP docs (`interactions`, `function-calling`, `streaming`) before writing `gemini_client.py`.
