@@ -1,0 +1,108 @@
+# ==============================================================================
+# NidusLab PDF RAG Chatbot — .gitignore
+# Aligned with MASTER_PLAN.md repository structure
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Environment Variables & Secrets (CRITICAL: never commit LLM or DB keys)
+# ------------------------------------------------------------------------------
+.env
+.env.*
+*.env
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# ------------------------------------------------------------------------------
+# 2. Backend — Python, Virtualenvs, Caches & Local Fallback Databases
+# ------------------------------------------------------------------------------
+backend/.venv/
+.venv/
+venv/
+env/
+ENV/
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Local SQLite fallback database when Supabase env vars are omitted
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Local ONNX / HuggingFace / fastembed downloaded model weights & temp caches
+.cache/
+fastembed_cache/
+models_cache/
+backend/data/.cache/
+
+# Note: Processed RAG artifacts in backend/data/ (chunks.json, figure_descriptions.json,
+# tables.json, index.faiss, index_meta.json, eval_results.json, and assets/figures|tables/*.png)
+# are intentionally NOT ignored so evaluators can run the app without a vision model.
+
+# ------------------------------------------------------------------------------
+# 3. Frontend — Next.js, Node.js, TypeScript & Vercel
+# ------------------------------------------------------------------------------
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+frontend/out/
+.vercel/
+frontend/.vercel/
+*.tsbuildinfo
+frontend/*.tsbuildinfo
+next-env.d.ts
+frontend/next-env.d.ts
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store/
+
+# ------------------------------------------------------------------------------
+# 4. Docker, Logs, Temp Files, Editors, OS & Local AI Tooling
+# ------------------------------------------------------------------------------
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Local agent/IDE skill & metadata folders
+.agents/
+.claude/
+.cursor/
