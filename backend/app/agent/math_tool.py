@@ -375,6 +375,7 @@ ALLOWED_AST_NODE_TYPES: tuple[type[ast.AST], ...] = (
     ast.Load,
     ast.List,
     ast.Tuple,
+    ast.Subscript,
     ast.keyword,
     *ALLOWED_BINOPS.keys(),
     *ALLOWED_UNARYOPS.keys(),
@@ -415,7 +416,9 @@ def _validate_ast(tree: ast.AST) -> None:
             )
         if not isinstance(node, ALLOWED_AST_NODE_TYPES):
             raise UnsafeExpressionError(
-                f"Disallowed Python syntax: {type(node).__name__}."
+                f"Disallowed Python syntax: {type(node).__name__}. "
+                "Use pure arithmetic expressions, integer list indexing like expr[0], "
+                "or allowlisted math/ML functions (no comprehensions, lambdas, or assignments)."
             )
 
         if isinstance(node, ast.Constant):
@@ -477,6 +480,23 @@ class _SafeEvaluator:
                 val = self.eval_node(elt)
                 items.append(_ensure_number(val, "list element"))
             return items
+
+        if isinstance(node, ast.Subscript):
+            container = self.eval_node(node.value)
+            if not isinstance(container, list):
+                raise UnsafeExpressionError(
+                    "Indexing is only supported on numeric list results (e.g. softmax([...])[0])."
+                )
+            index_val = self.eval_node(node.slice)
+            if isinstance(index_val, bool) or not isinstance(index_val, int):
+                raise UnsafeExpressionError("List index must be an integer.")
+            if not (-len(container) <= index_val < len(container)):
+                raise MathToolError(
+                    f"List index {index_val} out of range for list of length {len(container)}."
+                )
+            res = container[index_val]
+            self.steps.append(f"{_format_num(container)}[{index_val}] = {_format_num(res)}")
+            return res
 
         if isinstance(node, ast.UnaryOp):
             op_type = type(node.op)
@@ -667,9 +687,11 @@ CALCULATE_PYTHON_TOOL: dict[str, Any] = {
             "expression": {
                 "type": "string",
                 "description": (
-                    "Pure Python math expression using only numbers, operators, and "
-                    "allowlisted functions (no imports, no variable assignments, no attribute access). "
-                    "Example: '40 + 2.1 * 70 - 1.5 * 5' or 'bayes_posterior(0.01, 0.95, 0.05)'."
+                    "Pure Python math expression using only numbers, operators, integer list "
+                    "indexing (e.g., 'softmax([2.0, 1.0, 0.1])[0] * 100'), and allowlisted "
+                    "functions (no imports, no list comprehensions, no variable assignments, "
+                    "no attribute access). Example: '40 + 2.1 * 70 - 1.5 * 5' or "
+                    "'bayes_posterior(0.01, 0.95, 0.05)'."
                 ),
             },
             "unit_note": {

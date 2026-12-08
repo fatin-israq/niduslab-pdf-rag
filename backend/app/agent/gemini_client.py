@@ -364,11 +364,12 @@ class GeminiInteractionsClient:
         tool_records: list[ToolCallRecord] = []
 
         for _round in range(max_tool_rounds + 1):
+            allow_tools = tools if (tool_handler is not None and _round < max_tool_rounds) else None
             kwargs = self._build_kwargs(
                 model=model,
                 input_payload=current_input,
                 system_instruction=system_instruction,
-                tools=tools,
+                tools=allow_tools,
                 previous_interaction_id=previous_id,
                 temperature=temperature,
                 max_output_tokens=max_output_tokens,
@@ -381,7 +382,7 @@ class GeminiInteractionsClient:
             total_tokens += t_tok
             previous_id = getattr(interaction, "id", None)
 
-            function_calls = _extract_function_calls(interaction)
+            function_calls = _extract_function_calls(interaction) if allow_tools else []
             if not function_calls or tool_handler is None or _round >= max_tool_rounds:
                 return GeminiTurnResult(
                     text=_extract_text(interaction),
@@ -506,11 +507,12 @@ class GeminiInteractionsClient:
         tool_records: list[ToolCallRecord] = []
 
         for _round in range(max_tool_rounds + 1):
+            allow_tools = tools if (tool_handler is not None and _round < max_tool_rounds) else None
             kwargs = self._build_kwargs(
                 model=model,
                 input_payload=current_input,
                 system_instruction=system_instruction,
-                tools=tools,
+                tools=allow_tools,
                 previous_interaction_id=previous_id,
                 temperature=temperature,
                 max_output_tokens=max_output_tokens,
@@ -523,7 +525,7 @@ class GeminiInteractionsClient:
             total_tokens += t_tok
             previous_id = getattr(interaction, "id", None)
 
-            function_calls = _extract_function_calls(interaction)
+            function_calls = _extract_function_calls(interaction) if allow_tools else []
             if not function_calls or tool_handler is None or _round >= max_tool_rounds:
                 return GeminiTurnResult(
                     text=_extract_text(interaction),
@@ -649,11 +651,12 @@ class GeminiInteractionsClient:
         full_text_parts: list[str] = []
 
         for _round in range(max_tool_rounds + 1):
+            allow_tools = tools if (tool_handler is not None and _round < max_tool_rounds) else None
             kwargs = self._build_kwargs(
                 model=model,
                 input_payload=current_input,
                 system_instruction=system_instruction,
-                tools=tools,
+                tools=allow_tools,
                 previous_interaction_id=previous_id,
                 temperature=temperature,
                 max_output_tokens=max_output_tokens,

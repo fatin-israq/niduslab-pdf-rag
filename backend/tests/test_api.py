@@ -1006,3 +1006,24 @@ def test_gemini_daily_quota_detection_and_cooldown() -> None:
     assert client._model_sequence() == [("gemini-3.5-flash-lite", True)]
 
 
+def test_math_tool_safe_list_indexing_and_sandbox_boundaries() -> None:
+    res = safe_calculate("softmax([2.0, 1.0, 0.1])[0] * 100")
+    assert res.ok is True
+    assert isinstance(res.result, float)
+    assert abs(res.result - 65.9001138886) < 1e-4
+
+    # Out-of-bounds index returns clean error
+    oob = safe_calculate("softmax([2.0, 1.0, 0.1])[5]")
+    assert oob.ok is False
+    assert "out of range" in (oob.error or "").lower()
+
+    # List comprehensions and attribute traversal remain strictly blocked
+    comp = safe_calculate("[p * 100 for p in softmax([2.0, 1.0, 0.1])]")
+    assert comp.ok is False
+    assert "expr[0]" in (comp.error or "")
+
+    attr = safe_calculate("().__class__.__mro__[1]")
+    assert attr.ok is False
+
+
+
