@@ -470,9 +470,9 @@ niduslab-pdf-rag/
 - [x] Document **3 real mistakes** observed during development/testing and their exact root causes for `TEST_REPORT.md` and `AI_USAGE.md`.
 
 ### Phase 7 — Dockerization & Final NidusLab Deliverables
-- [ ] Create `backend/Dockerfile`, `frontend/Dockerfile`, and `docker-compose.yml` and verify clean startup via `docker compose up --build`.
-- [ ] Write `README.md` (clear run instructions, architectural choices for tables/figures/maths, Supabase setup, and honest limitations).
-- [ ] Write `ARCHITECTURE.md` (clear ingestion & query diagrams + explanations).
-- [ ] Write `TEST_REPORT.md` (25+ grouped questions, results summary, and 3 documented mistakes with root causes).
-- [ ] Write `AI_USAGE.md` (honest account of AI tools used, AI vs human work, 1 rejected AI idea & why, 1 caught AI mistake & how it was found).
-- [ ] Final end-to-end smoke test of `POST /ask`, Docker, and the 3–5 minute demo walkthrough script (covering 1 table, 1 figure, and 1 calculation question).
+- [x] Create `backend/Dockerfile`, `frontend/Dockerfile`, and `docker-compose.yml` and verify clean startup via `docker compose up --build`.
+- [x] Write `README.md` (clear run instructions, architectural choices for tables/figures/maths, Supabase setup, and honest limitations).
+- [x] Write `ARCHITECTURE.md` (clear ingestion & query diagrams + explanations).
+- [x] Write `TEST_REPORT.md` (25+ grouped questions, results summary, and 3 documented mistakes with root causes).
+- [x] Write `AI_USAGE.md` (honest account of AI tools used, AI vs human work, 1 rejected AI idea & why, 1 caught AI mistake & how it was found).
+- [x] Final end-to-end smoke test of `POST /ask`, Docker, and the 3–5 minute demo walkthrough script (covering 1 table, 1 figure, and 1 calculation question).
