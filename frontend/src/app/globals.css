@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   Editorial AI Workspace Theme Tokens
+   Light: Warm Parchment (#FAF9F6) | Dark: Crisp Obsidian (#111214)
+   ========================================================================== */
+
+:root {
+  --surface-page: #faf9f6;
+  --surface-sidebar: #f3f1ec;
+  --surface-card: #ffffff;
+  --surface-elevated: #eeebe4;
+  --surface-code: #f5f3ed;
+  --surface-user-bubble: #efeae0;
+
+  --border-subtle: #e6e1d7;
+  --border-strong: #d3cdc0;
+
+  --ink-primary: #1a1917;
+  --ink-secondary: #57534e;
+  --ink-muted: #847e75;
+
+  --accent-amber: #b45309;
+  --accent-amber-soft: rgba(180, 83, 9, 0.1);
+  --accent-blue: #1e40af;
+  --accent-blue-soft: rgba(30, 64, 175, 0.08);
+  --accent-emerald: #0f766e;
+  --accent-emerald-soft: rgba(15, 118, 110, 0.1);
+  --accent-danger: #b91c1c;
+  --accent-danger-soft: rgba(185, 28, 28, 0.09);
+
+  color-scheme: light;
+}
+
+.dark {
+  --surface-page: #111214;
+  --surface-sidebar: #15171b;
+  --surface-card: #181a1f;
+  --surface-elevated: #21242c;
+  --surface-code: #121418;
+  --surface-user-bubble: #20232b;
+
+  --border-subtle: #262932;
+  --border-strong: #373c4a;
+
+  --ink-primary: #ececee;
+  --ink-secondary: #a5aab5;
+  --ink-muted: #727785;
+
+  --accent-amber: #e28b25;
+  --accent-amber-soft: rgba(226, 139, 37, 0.14);
+  --accent-blue: #60a5fa;
+  --accent-blue-soft: rgba(96, 165, 250, 0.13);
+  --accent-emerald: #2dd4bf;
+  --accent-emerald-soft: rgba(45, 212, 191, 0.12);
+  --accent-danger: #f87171;
+  --accent-danger-soft: rgba(248, 113, 113, 0.14);
+
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-serif), Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Subtle editorial scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+
+/* ==========================================================================
+   Editorial Markdown, Booktabs Tables & KaTeX Prose Styles
+   ========================================================================== */
+
+.editorial-prose {
+  color: var(--ink-primary);
+  font-size: 0.965rem;
+  line-height: 1.72;
+  word-break: break-word;
+}
+
+.editorial-prose > *:first-child {
+  margin-top: 0;
+}
+
+.editorial-prose > *:last-child {
+  margin-bottom: 0;
+}
+
+.editorial-prose p {
+  margin: 0.7rem 0;
+}
+
+.editorial-prose h1,
+.editorial-prose h2,
+.editorial-prose h3,
+.editorial-prose h4 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--ink-primary);
+  letter-spacing: -0.012em;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.editorial-prose h1 {
+  font-size: 1.35rem;
+}
+
+.editorial-prose h2 {
+  font-size: 1.18rem;
+}
+
+.editorial-prose h3 {
+  font-size: 1.05rem;
+}
+
+.editorial-prose ul,
+.editorial-prose ol {
+  margin: 0.65rem 0;
+  padding-left: 1.45rem;
+}
+
+.editorial-prose ul {
+  list-style-type: disc;
+}
+
+.editorial-prose ol {
+  list-style-type: decimal;
+}
+
+.editorial-prose li {
+  margin: 0.28rem 0;
+}
+
+.editorial-prose li::marker {
+  color: var(--ink-muted);
+}
+
+.editorial-prose strong {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.editorial-prose blockquote {
+  margin: 0.85rem 0;
+  padding: 0.5rem 0.95rem;
+  border-left: 2.5px solid var(--accent-amber);
+  background: var(--surface-code);
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--ink-secondary);
+}
+
+.editorial-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+  background: var(--surface-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.35rem;
+  padding: 0.12rem 0.36rem;
+}
+
+.editorial-prose pre {
+  margin: 0.85rem 0;
+  padding: 0.85rem 1rem;
+  background: var(--surface-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.65rem;
+  overflow-x: auto;
+}
+
+.editorial-prose pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.editorial-prose hr {
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  margin: 1rem 0;
+}
+
+.editorial-prose a {
+  color: var(--accent-blue);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Booktabs-inspired scientific tables */
+.editorial-prose .table-wrap {
+  margin: 0.9rem 0;
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.65rem;
+  background: var(--surface-card);
+}
+
+.editorial-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.editorial-prose thead {
+  background: var(--surface-sidebar);
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.editorial-prose th {
+  text-align: left;
+  font-weight: 600;
+  padding: 0.55rem 0.8rem;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.editorial-prose td {
+  padding: 0.52rem 0.8rem;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--ink-primary);
+  vertical-align: top;
+}
+
+.editorial-prose tbody tr:hover {
+  background: var(--surface-page);
+}
+
+/* KaTeX math readability */
+.editorial-prose .katex-display {
+  margin: 0.9rem 0;
+  padding: 0.65rem 0.9rem;
+  background: var(--surface-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.6rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.editorial-prose .katex {
+  font-size: 1.03em;
+}
+
+/* Streaming cursor pulse */
+@keyframes caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.streaming-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background-color: var(--accent-amber);
+  animation: caret-blink 0.95s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .streaming-caret {
+    animation: none;
+  }
+}
