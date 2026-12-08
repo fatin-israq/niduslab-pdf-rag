@@ -77,3 +77,10 @@ create policy "Users can manage messages in their own sessions"
                and s.user_id = auth.uid()
         )
     );
+
+-- Explicit table privileges for Supabase roles (required on newer Supabase projects)
+grant usage on schema public to anon, authenticated, service_role;
+grant all privileges on table public.chat_sessions to service_role;
+grant all privileges on table public.chat_messages to service_role;
+grant select, insert, update, delete on table public.chat_sessions to authenticated;
+grant select, insert, update, delete on table public.chat_messages to authenticated;
