@@ -1,0 +1,67 @@
+# ==============================================================================
+# NidusLab PDF RAG Chatbot — .dockerignore
+# Keeps Docker build contexts small, reproducible, and free of local secrets.
+# ==============================================================================
+
+# Version control & local metadata
+.git/
+.gitignore
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+.vscode/
+.idea/
+.agents/
+.claude/
+.cursor/
+
+# Environment files & secrets (injected at runtime / via build args)
+.env
+.env.*
+*.env
+backend/.env
+backend/.env.*
+frontend/.env
+frontend/.env.*
+!.env.example
+
+# Python virtualenvs, bytecode, test caches, local fallback DBs & host model caches
+.venv/
+venv/
+backend/.venv/
+**/__pycache__/
+**/*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+backend/data/.cache/
+.cache/
+fastembed_cache/
+models_cache/
+
+# Node / Next.js host build artifacts
+node_modules/
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+frontend/*.tsbuildinfo
+*.log
+
+# Non-runtime docs & task files (keep Machine_Learning_Essentials.pdf!)
+NidusLab_AI_Software_Engineer_Intern_Task.pdf
+STEP_BY_STEP_PROMPTS.md
+MASTER_PLAN.md
+README.md
+ARCHITECTURE.md
+TEST_REPORT.md
+AI_USAGE.md
