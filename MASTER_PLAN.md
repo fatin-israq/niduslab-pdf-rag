@@ -458,11 +458,11 @@ niduslab-pdf-rag/
 - [x] Write `backend/tests/test_api.py` covering `/ask` schema, empty input errors, LLM error resilience, math tool safety, and session/claim logic.
 
 ### Phase 5 — Modern LLM Frontend UI (Next.js + Supabase)
-- [ ] Scaffold `frontend/` with Next.js App Router, TypeScript, Tailwind CSS, `@supabase/supabase-js`, `react-markdown`, `remark-gfm`, `remark-math`, `rehype-katex`, and `lucide-react`.
-- [ ] Build Left Sidebar (New Chat `⌘K`, recency-grouped Supabase threads, search, rename/delete, Guest Mode status, and optional Sign In / Sign Up modal that calls `/api/sessions/claim`).
-- [ ] Build Center Chat Stream (starter prompts including Mr. X's 4 tests, SSE token streaming, KaTeX math, GFM tables, expandable Python math working pill, clickable citation pills, and latency/token telemetry footer).
-- [ ] Build Right Visual Source Inspector Drawer (side-by-side cropped Figure/Table PNG viewer, verbatim chunk snippet, and full PDF page `1–48` viewer).
-- [ ] Verify light/dark mode responsiveness and full end-to-end flow in browser.
+- [x] Scaffold `frontend/` with Next.js App Router, TypeScript, Tailwind CSS, `@supabase/supabase-js`, `react-markdown`, `remark-gfm`, `remark-math`, `rehype-katex`, and `lucide-react`.
+- [x] Build Left Sidebar (New Chat `⌘K`, recency-grouped Supabase threads, search, rename/delete, Guest Mode status, and optional Sign In / Sign Up modal that calls `/api/sessions/claim`).
+- [x] Build Center Chat Stream (starter prompts including Mr. X's 4 tests, SSE token streaming, KaTeX math, GFM tables, expandable Python math working pill, clickable citation pills, and latency/token telemetry footer).
+- [x] Build Right Visual Source Inspector Drawer (side-by-side cropped Figure/Table PNG viewer, verbatim chunk snippet, and full PDF page `1–48` viewer).
+- [x] Verify light/dark mode responsiveness and full end-to-end flow in browser.
 
 ### Phase 6 — 25-Question Evaluation Suite & Error Analysis
 - [ ] Author `backend/tests/evaluate_25_questions.py` with **25+ curated ground-truth questions** (at least 5 each for: Text, Tables, Figures, Calculations, Out-of-Book / False-Premise).
