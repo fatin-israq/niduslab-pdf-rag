@@ -941,3 +941,68 @@ def test_source_citation_schema_strictness() -> None:
             extra_field="forbidden",  # type: ignore[call-arg]
         )
 
+
+def test_rag_service_strips_space_sources_footer_and_inline_chunk_tags() -> None:
+    from backend.app.agent.rag_service import (
+        _StreamingFooterFilter,
+        _strip_footer_and_extract_indices,
+    )
+
+    # Space-separated bold footer emitted by fallback model
+    raw_footer = (
+        "Without Laplace smoothing, an unseen word receives probability zero.\n\n"
+        "**Sources Used:** [C1, C2, C4]"
+    )
+    clean, indices, found = _strip_footer_and_extract_indices(raw_footer)
+    assert found is True
+    assert indices == [1, 2, 4]
+    assert "Sources Used" not in clean
+    assert "[C1" not in clean
+
+    # Inline [C1] / [C1, C3] tags inside prose
+    raw_inline = (
+        "The model has intercept 40 [C1]. The residual is +11.5 [C1, C3].\n\n"
+        "SOURCES_USED: [C1, C3]"
+    )
+    clean_inline, indices_inline, found_inline = _strip_footer_and_extract_indices(raw_inline)
+    assert found_inline is True
+    assert indices_inline == [1, 3]
+    assert "[C1" not in clean_inline
+    assert "[C3" not in clean_inline
+    assert "40." in clean_inline and "+11.5." in clean_inline
+
+    # Streaming footer filter also suppresses `**Sources Used:**`
+    filt = _StreamingFooterFilter()
+    emitted = filt.feed("Answer text here.\n\n**Sources Used:** [C1]") + filt.flush()
+    assert "Sources Used" not in emitted
+    assert emitted.strip() == "Answer text here."
+
+
+def test_gemini_daily_quota_detection_and_cooldown() -> None:
+    from backend.app.agent.gemini_client import (
+        GeminiInteractionsClient,
+        _is_daily_quota_error,
+    )
+
+    daily_err = RuntimeError(
+        "Error code: 429 - Rate limit exceeded for model gemini-4-hydrogen "
+        "(limit: 20 requests per day on Free Tier). Please retry in 16h54m8s."
+    )
+    transient_err = RuntimeError("Error code: 503 - currently experiencing high demand.")
+    assert _is_daily_quota_error(daily_err) is True
+    assert _is_daily_quota_error(transient_err) is False
+
+    client = GeminiInteractionsClient(
+        api_key="test-key",
+        primary_model="gemini-4-hydrogen",
+        fallback_model="gemini-3.5-flash-lite",
+        daily_quota_cooldown_seconds=3600.0,
+    )
+    assert client._model_sequence() == [
+        ("gemini-4-hydrogen", False),
+        ("gemini-3.5-flash-lite", True),
+    ]
+    client._note_daily_quota_exhausted("gemini-4-hydrogen")
+    assert client._model_sequence() == [("gemini-3.5-flash-lite", True)]
+
+

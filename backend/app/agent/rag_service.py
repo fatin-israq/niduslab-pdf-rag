@@ -76,9 +76,13 @@ STRICT GROUNDING & ACCURACY RULES:
    - Include only the chunks that directly support your answer (typically 1–3 chunks; do not list unused chunks).
 """
 
-# Regex to detect & strip the trailing `SOURCES_USED: [...]` footer line
+# Regex to detect & strip the trailing `SOURCES_USED: [...]` (or `Sources Used: [...]`) footer line
 _SOURCES_FOOTER_RE = re.compile(
-    r"(?:\r?\n)*\s*(?:\*{0,2}`?)?SOURCES_USED\s*:\s*\[([^\]]*)\](?:`?\*{0,2})?\s*$",
+    r"(?:\r?\n)*\s*(?:\*{0,2}`?)?(?:SOURCES_USED|Sources\s+Used)(?:\*{0,2})?\s*:\s*(?:\*{0,2}`?)?\s*\[([^\]]*)\](?:`?\*{0,2})?\s*$",
+    re.IGNORECASE,
+)
+_INLINE_CHUNK_TAG_RE = re.compile(
+    r"\s*\[(?:C\d+(?:\s*,\s*C\d+)*)\]",
     re.IGNORECASE,
 )
 _CHUNK_TAG_RE = re.compile(r"\bC(\d+)\b", re.IGNORECASE)
@@ -203,19 +207,39 @@ def _is_refusal_text(text: str) -> bool:
     return any(pat.search(stripped) for pat in _REFUSAL_PATTERNS)
 
 
+def _strip_inline_chunk_tags(text: str) -> tuple[str, list[int]]:
+    """Remove any leaked inline `[C1]` / `[C1, C3]` tags and return extracted 1-based indices."""
+    inline_indices: list[int] = []
+    for match in _INLINE_CHUNK_TAG_RE.finditer(text):
+        for m in _CHUNK_TAG_RE.finditer(match.group(0)):
+            idx = int(m.group(1))
+            if idx not in inline_indices:
+                inline_indices.append(idx)
+    if not inline_indices:
+        return text, []
+    cleaned = _INLINE_CHUNK_TAG_RE.sub("", text)
+    cleaned = re.sub(r" +([.,;:?!])", r"\1", cleaned)
+    return cleaned.strip(), inline_indices
+
+
 def _strip_footer_and_extract_indices(raw_text: str) -> tuple[str, list[int], bool]:
-    """Strip `SOURCES_USED: [...]` footer and return (clean_text, 1-based_indices, footer_found)."""
+    """Strip `SOURCES_USED: [...]` footer & stray inline `[C#]` tags; return (clean_text, indices, footer_found)."""
     match = _SOURCES_FOOTER_RE.search(raw_text)
-    if not match:
-        return raw_text.strip(), [], False
-    clean_text = raw_text[: match.start()].rstrip()
-    bracket_body = match.group(1)
-    indices: list[int] = []
-    for m in _CHUNK_TAG_RE.finditer(bracket_body):
-        idx = int(m.group(1))
-        if idx not in indices:
-            indices.append(idx)
-    return clean_text, indices, True
+    if match:
+        body = raw_text[: match.start()].rstrip()
+        bracket_body = match.group(1)
+        indices: list[int] = []
+        for m in _CHUNK_TAG_RE.finditer(bracket_body):
+            idx = int(m.group(1))
+            if idx not in indices:
+                indices.append(idx)
+        clean_text, inline_indices = _strip_inline_chunk_tags(body)
+        if not indices and inline_indices:
+            indices = inline_indices
+        return clean_text, indices, True
+
+    clean_text, inline_indices = _strip_inline_chunk_tags(raw_text.strip())
+    return clean_text, inline_indices, False
 
 
 def _infer_cited_results_from_prose(
@@ -321,9 +345,9 @@ class _StreamingFooterFilter:
             return ""
         self._buffer += chunk
 
-        # If SOURCES_USED already appeared in the buffer, emit everything clean before it and suppress rest
+        # If SOURCES_USED (or Sources Used) already appeared in the buffer, emit everything clean before it and suppress rest
         marker_match = re.search(
-            r"(?:\r?\n)*\s*(?:\*{0,2}`?)?SOURCES_USED\s*:",
+            r"(?:\r?\n)*\s*(?:\*{0,2}`?)?(?:SOURCES_USED|Sources\s+Used)\s*(?:\*{0,2})?\s*:",
             self._buffer,
             re.IGNORECASE,
         )

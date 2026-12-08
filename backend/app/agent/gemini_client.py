@@ -15,6 +15,7 @@ import asyncio
 import inspect
 import json
 import logging
+import re
 import time
 from dataclasses import dataclass, field
 from typing import Any, AsyncIterator, Awaitable, Callable, Literal
@@ -119,6 +120,23 @@ def _validate_model_name(model_name: str) -> str:
     return cleaned
 
 
+DAILY_QUOTA_MARKERS: tuple[str, ...] = (
+    "requests per day",
+    "per day",
+    "daily limit",
+    "daily quota",
+)
+_LONG_RETRY_HOURS_RE = re.compile(r"retry\s+in\s+\d+\s*h", re.IGNORECASE)
+
+
+def _is_daily_quota_error(exc: Exception) -> bool:
+    """Detect daily (RPD) quota exhaustion so we skip pointless immediate retries."""
+    msg = str(exc).lower()
+    if any(marker in msg for marker in DAILY_QUOTA_MARKERS):
+        return True
+    return bool(_LONG_RETRY_HOURS_RE.search(msg))
+
+
 def _is_transient_error(exc: Exception) -> bool:
     """Detect HTTP 429, 5xx, quota, timeout, or transient transport errors."""
     status_code = getattr(exc, "status_code", None) or getattr(exc, "code", None)
@@ -211,10 +229,11 @@ class GeminiInteractionsClient:
         api_key: str | None = None,
         primary_model: str | None = None,
         fallback_model: str | None = None,
-        max_retries_per_model: int = 2,
-        base_backoff_seconds: float = 0.75,
+        max_retries_per_model: int = 3,
+        base_backoff_seconds: float = 1.0,
         timeout_seconds: float = 30.0,
         primary_cooldown_seconds: float = 60.0,
+        daily_quota_cooldown_seconds: float = 3600.0,
     ) -> None:
         self._settings = settings or get_settings()
         self._api_key = (
@@ -230,7 +249,9 @@ class GeminiInteractionsClient:
         self.base_backoff_seconds = base_backoff_seconds
         self.timeout_seconds = timeout_seconds
         self.primary_cooldown_seconds = max(0.0, primary_cooldown_seconds)
+        self.daily_quota_cooldown_seconds = max(0.0, daily_quota_cooldown_seconds)
         self._primary_cooldown_until: float = 0.0
+        self._daily_cooldowns: dict[str, float] = {}
         self._client: genai.Client | None = None
 
     @property
@@ -260,7 +281,15 @@ class GeminiInteractionsClient:
         )
         if not has_distinct_fallback:
             return [(self.primary_model, False)]
-        if time.monotonic() < self._primary_cooldown_until:
+        now = time.monotonic()
+        primary_daily_exhausted = now < self._daily_cooldowns.get(self.primary_model, 0.0)
+        fallback_daily_exhausted = now < self._daily_cooldowns.get(self.fallback_model, 0.0)
+        if primary_daily_exhausted and not fallback_daily_exhausted:
+            # Skip hammering a daily-exhausted primary model while fallback is healthy
+            return [(self.fallback_model, True)]
+        if fallback_daily_exhausted and not primary_daily_exhausted:
+            return [(self.primary_model, False)]
+        if now < self._primary_cooldown_until:
             return [(self.fallback_model, True), (self.primary_model, False)]
         return [(self.primary_model, False), (self.fallback_model, True)]
 
@@ -269,6 +298,13 @@ class GeminiInteractionsClient:
             self._primary_cooldown_until = (
                 time.monotonic() + self.primary_cooldown_seconds
             )
+
+    def _note_daily_quota_exhausted(self, model_name: str) -> None:
+        if self.daily_quota_cooldown_seconds > 0:
+            until = time.monotonic() + self.daily_quota_cooldown_seconds
+            self._daily_cooldowns[model_name] = until
+            if model_name == self.primary_model:
+                self._primary_cooldown_until = max(self._primary_cooldown_until, until)
 
     def _build_kwargs(
         self,
@@ -418,15 +454,20 @@ class GeminiInteractionsClient:
                     raise
                 except Exception as exc:
                     last_error = exc
+                    daily_quota = _is_daily_quota_error(exc)
                     transient = _is_transient_error(exc)
                     logger.warning(
-                        "Gemini sync call failed (model=%s, attempt=%d/%d, transient=%s): %s",
+                        "Gemini sync call failed (model=%s, attempt=%d/%d, transient=%s, daily_quota=%s): %s",
                         model_name,
                         attempt + 1,
                         self.max_retries_per_model,
                         transient,
+                        daily_quota,
                         exc,
                     )
+                    if daily_quota:
+                        self._note_daily_quota_exhausted(model_name)
+                        break
                     if transient and attempt + 1 < self.max_retries_per_model:
                         time.sleep(self.base_backoff_seconds * (2**attempt))
                         continue
@@ -555,15 +596,20 @@ class GeminiInteractionsClient:
                     raise
                 except Exception as exc:
                     last_error = exc
+                    daily_quota = _is_daily_quota_error(exc)
                     transient = _is_transient_error(exc)
                     logger.warning(
-                        "Gemini async call failed (model=%s, attempt=%d/%d, transient=%s): %s",
+                        "Gemini async call failed (model=%s, attempt=%d/%d, transient=%s, daily_quota=%s): %s",
                         model_name,
                         attempt + 1,
                         self.max_retries_per_model,
                         transient,
+                        daily_quota,
                         exc,
                     )
+                    if daily_quota:
+                        self._note_daily_quota_exhausted(model_name)
+                        break
                     if transient and attempt + 1 < self.max_retries_per_model:
                         await asyncio.sleep(self.base_backoff_seconds * (2**attempt))
                         continue
@@ -773,14 +819,16 @@ class GeminiInteractionsClient:
                     raise
                 except Exception as exc:
                     last_error = exc
+                    daily_quota = _is_daily_quota_error(exc)
                     transient = _is_transient_error(exc)
                     logger.warning(
-                        "Gemini stream failed (model=%s, attempt=%d/%d, emitted=%s, transient=%s): %s",
+                        "Gemini stream failed (model=%s, attempt=%d/%d, emitted=%s, transient=%s, daily_quota=%s): %s",
                         model_name,
                         attempt + 1,
                         self.max_retries_per_model,
                         emitted_flag[0],
                         transient,
+                        daily_quota,
                         exc,
                     )
                     if emitted_flag[0]:
@@ -788,6 +836,9 @@ class GeminiInteractionsClient:
                         raise GeminiUnavailableError(
                             f"Gemini stream interrupted mid-response ({model_name}): {exc}"
                         ) from exc
+                    if daily_quota:
+                        self._note_daily_quota_exhausted(model_name)
+                        break
                     if transient and attempt + 1 < self.max_retries_per_model:
                         await asyncio.sleep(self.base_backoff_seconds * (2**attempt))
                         continue
