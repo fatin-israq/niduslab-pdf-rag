@@ -452,10 +452,10 @@ niduslab-pdf-rag/
 - [x] Implement `rag_service.py` with strict grounding, explicit false-premise refutation, `"I don't know"` + `sources: []` refusal logic, and verified source metadata formatting (`page` in `1..48`, `type`, `label`).
 
 ### Phase 4 — FastAPI Backend & Supabase Persistence
-- [ ] Author `supabase/schema.sql` and test provisioning on Supabase Free Tier.
-- [ ] Implement `supabase_store.py` supporting anonymous `X-Client-ID`, authenticated `Authorization: Bearer <jwt>`, `POST /api/sessions/claim`, and automatic local SQLite fallback when Supabase env vars are omitted.
-- [ ] Build `main.py` exposing `POST /ask` (exact NidusLab contract), `POST /api/chat/stream`, `/api/sessions*`, `/api/assets/*`, `/api/pdf/page/{page}`, and `/health` with full input validation and error handling.
-- [ ] Write `backend/tests/test_api.py` covering `/ask` schema, empty input errors, LLM error resilience, math tool safety, and session/claim logic.
+- [x] Author `supabase/schema.sql` and test provisioning on Supabase Free Tier.
+- [x] Implement `supabase_store.py` supporting anonymous `X-Client-ID`, authenticated `Authorization: Bearer <jwt>`, `POST /api/sessions/claim`, and automatic local SQLite fallback when Supabase env vars are omitted.
+- [x] Build `main.py` exposing `POST /ask` (exact NidusLab contract), `POST /api/chat/stream`, `/api/sessions*`, `/api/assets/*`, `/api/pdf/page/{page}`, and `/health` with full input validation and error handling.
+- [x] Write `backend/tests/test_api.py` covering `/ask` schema, empty input errors, LLM error resilience, math tool safety, and session/claim logic.
 
 ### Phase 5 — Modern LLM Frontend UI (Next.js + Supabase)
 - [ ] Scaffold `frontend/` with Next.js App Router, TypeScript, Tailwind CSS, `@supabase/supabase-js`, `react-markdown`, `remark-gfm`, `remark-math`, `rehype-katex`, and `lucide-react`.
