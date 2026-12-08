@@ -1,0 +1,898 @@
+[
+  {
+    "table_id": "1.2.1",
+    "label": "Table 1.2.1",
+    "caption": "Table 1.2.1. A toy housing dataset. Each row is one example; the last column is the target.",
+    "pdf_page": 6,
+    "printed_page": "2",
+    "chapter": "Chapter 1: What Is Machine Learning?",
+    "section": "1.2 Data, Features and Targets",
+    "headers": [
+      "House",
+      "Area (m2)",
+      "Bedrooms",
+      "Age (years)",
+      "Distance to centre (km)",
+      "Price ($1000)"
+    ],
+    "rows": [
+      [
+        "1",
+        "82",
+        "2",
+        "15",
+        "6.5",
+        "210"
+      ],
+      [
+        "2",
+        "120",
+        "3",
+        "4",
+        "9.0",
+        "345"
+      ],
+      [
+        "3",
+        "65",
+        "1",
+        "32",
+        "2.1",
+        "190"
+      ],
+      [
+        "4",
+        "150",
+        "4",
+        "10",
+        "14.2",
+        "360"
+      ],
+      [
+        "5",
+        "98",
+        "3",
+        "22",
+        "4.8",
+        "268"
+      ]
+    ],
+    "markdown": "| House | Area (m2) | Bedrooms | Age (years) | Distance to centre (km) | Price ($1000) |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n| 1 | 82 | 2 | 15 | 6.5 | 210 |\n| 2 | 120 | 3 | 4 | 9.0 | 345 |\n| 3 | 65 | 1 | 32 | 2.1 | 190 |\n| 4 | 150 | 4 | 10 | 14.2 | 360 |\n| 5 | 98 | 3 | 22 | 4.8 | 268 |",
+    "row_summaries": [
+      "In Table 1.2.1 (Section 1.2 Data, Features and Targets, PDF page 6), House 1 has Area (m2): 82; Bedrooms: 2; Age (years): 15; Distance to centre (km): 6.5; Price ($1000): 210.",
+      "In Table 1.2.1 (Section 1.2 Data, Features and Targets, PDF page 6), House 2 has Area (m2): 120; Bedrooms: 3; Age (years): 4; Distance to centre (km): 9.0; Price ($1000): 345.",
+      "In Table 1.2.1 (Section 1.2 Data, Features and Targets, PDF page 6), House 3 has Area (m2): 65; Bedrooms: 1; Age (years): 32; Distance to centre (km): 2.1; Price ($1000): 190.",
+      "In Table 1.2.1 (Section 1.2 Data, Features and Targets, PDF page 6), House 4 has Area (m2): 150; Bedrooms: 4; Age (years): 10; Distance to centre (km): 14.2; Price ($1000): 360.",
+      "In Table 1.2.1 (Section 1.2 Data, Features and Targets, PDF page 6), House 5 has Area (m2): 98; Bedrooms: 3; Age (years): 22; Distance to centre (km): 4.8; Price ($1000): 268."
+    ],
+    "asset_filename": "table_1_2_1.png",
+    "asset_path": "assets/tables/table_1_2_1.png",
+    "bbox": [
+      45.8,
+      49.5,
+      451.0,
+      169.6
+    ]
+  },
+  {
+    "table_id": "1.3.1",
+    "label": "Table 1.3.1",
+    "caption": "Table 1.3.1. The main learning paradigms at a glance.",
+    "pdf_page": 7,
+    "printed_page": "3",
+    "chapter": "Chapter 1: What Is Machine Learning?",
+    "section": "1.3 Types of Learning",
+    "headers": [
+      "Paradigm",
+      "Training signal",
+      "Typical goal",
+      "Example algorithms"
+    ],
+    "rows": [
+      [
+        "Supervised",
+        "Inputs with correct labels",
+        "Predict labels for new cases",
+        "Linear and logistic regression, trees, SVM, neural networks"
+      ],
+      [
+        "Unsupervised",
+        "Inputs only",
+        "Discover hidden structure",
+        "k-means, Gaussian mixtures, PCA"
+      ],
+      [
+        "Reinforcement",
+        "Rewards from actions",
+        "Maximise long-term reward",
+        "Q-learning, policy-gradient methods"
+      ],
+      [
+        "Self-supervised",
+        "Labels derived from the data itself",
+        "Learn reusable representations",
+        "Masked-word prediction, contrastive learning"
+      ]
+    ],
+    "markdown": "| Paradigm | Training signal | Typical goal | Example algorithms |\n| :--- | :--- | :--- | :--- |\n| Supervised | Inputs with correct labels | Predict labels for new cases | Linear and logistic regression, trees, SVM, neural networks |\n| Unsupervised | Inputs only | Discover hidden structure | k-means, Gaussian mixtures, PCA |\n| Reinforcement | Rewards from actions | Maximise long-term reward | Q-learning, policy-gradient methods |\n| Self-supervised | Labels derived from the data itself | Learn reusable representations | Masked-word prediction, contrastive learning |",
+    "row_summaries": [
+      "In Table 1.3.1 (Section 1.3 Types of Learning, PDF page 7), Supervised (Paradigm) has Training signal: Inputs with correct labels; Typical goal: Predict labels for new cases; Example algorithms: Linear and logistic regression, trees, SVM, neural networks.",
+      "In Table 1.3.1 (Section 1.3 Types of Learning, PDF page 7), Unsupervised (Paradigm) has Training signal: Inputs only; Typical goal: Discover hidden structure; Example algorithms: k-means, Gaussian mixtures, PCA.",
+      "In Table 1.3.1 (Section 1.3 Types of Learning, PDF page 7), Reinforcement (Paradigm) has Training signal: Rewards from actions; Typical goal: Maximise long-term reward; Example algorithms: Q-learning, policy-gradient methods.",
+      "In Table 1.3.1 (Section 1.3 Types of Learning, PDF page 7), Self-supervised (Paradigm) has Training signal: Labels derived from the data itself; Typical goal: Learn reusable representations; Example algorithms: Masked-word prediction, contrastive learning."
+    ],
+    "asset_filename": "table_1_3_1.png",
+    "asset_path": "assets/tables/table_1_3_1.png",
+    "bbox": [
+      61.8,
+      86.4,
+      449.4,
+      234.6
+    ]
+  },
+  {
+    "table_id": "2.3.1",
+    "label": "Table 2.3.1",
+    "caption": "Table 2.3.1. Optimisation methods compared.",
+    "pdf_page": 13,
+    "printed_page": "9",
+    "chapter": "Chapter 2: Foundations: Data, Probability and Optimisation",
+    "section": "2.3 Optimisation",
+    "headers": [
+      "Method",
+      "Cost per step",
+      "Stability",
+      "Typical use"
+    ],
+    "rows": [
+      [
+        "Batch gradient descent",
+        "whole dataset",
+        "very smooth",
+        "small, convex problems"
+      ],
+      [
+        "Stochastic (SGD)",
+        "one example",
+        "noisy",
+        "streaming or very large data"
+      ],
+      [
+        "Mini-batch SGD",
+        "small batch",
+        "balanced",
+        "standard for neural networks"
+      ],
+      [
+        "SGD with momentum",
+        "small batch",
+        "smoother",
+        "deep networks, long valleys"
+      ],
+      [
+        "Adam",
+        "small batch",
+        "robust default",
+        "most deep-learning applications"
+      ]
+    ],
+    "markdown": "| Method | Cost per step | Stability | Typical use |\n| :--- | :--- | :--- | :--- |\n| Batch gradient descent | whole dataset | very smooth | small, convex problems |\n| Stochastic (SGD) | one example | noisy | streaming or very large data |\n| Mini-batch SGD | small batch | balanced | standard for neural networks |\n| SGD with momentum | small batch | smoother | deep networks, long valleys |\n| Adam | small batch | robust default | most deep-learning applications |",
+    "row_summaries": [
+      "In Table 2.3.1 (Section 2.3 Optimisation, PDF page 13), Batch gradient descent (Method) has Cost per step: whole dataset; Stability: very smooth; Typical use: small, convex problems.",
+      "In Table 2.3.1 (Section 2.3 Optimisation, PDF page 13), Stochastic (SGD) (Method) has Cost per step: one example; Stability: noisy; Typical use: streaming or very large data.",
+      "In Table 2.3.1 (Section 2.3 Optimisation, PDF page 13), Mini-batch SGD (Method) has Cost per step: small batch; Stability: balanced; Typical use: standard for neural networks.",
+      "In Table 2.3.1 (Section 2.3 Optimisation, PDF page 13), SGD with momentum (Method) has Cost per step: small batch; Stability: smoother; Typical use: deep networks, long valleys.",
+      "In Table 2.3.1 (Section 2.3 Optimisation, PDF page 13), Adam (Method) has Cost per step: small batch; Stability: robust default; Typical use: most deep-learning applications."
+    ],
+    "asset_filename": "table_2_3_1.png",
+    "asset_path": "assets/tables/table_2_3_1.png",
+    "bbox": [
+      57.6,
+      569.3,
+      453.6,
+      673.6
+    ]
+  },
+  {
+    "table_id": "3.5.1",
+    "label": "Table 3.5.1",
+    "caption": "Table 3.5.1. Ordinary, ridge and lasso regression compared.",
+    "pdf_page": 18,
+    "printed_page": "14",
+    "chapter": "Chapter 3: Linear Models for Regression",
+    "section": "3.5 Regularisation",
+    "headers": [
+      "Property",
+      "Ordinary least squares",
+      "Ridge",
+      "Lasso"
+    ],
+    "rows": [
+      [
+        "Penalty on weights",
+        "none",
+        "sum of squares",
+        "sum of absolute values"
+      ],
+      [
+        "Direct formula available",
+        "yes",
+        "yes",
+        "no"
+      ],
+      [
+        "Sets weights exactly to zero",
+        "no",
+        "no",
+        "yes"
+      ],
+      [
+        "Handles correlated features",
+        "poorly",
+        "well",
+        "keeps one, drops others"
+      ],
+      [
+        "Main benefit",
+        "simplicity",
+        "stability",
+        "feature selection"
+      ]
+    ],
+    "markdown": "| Property | Ordinary least squares | Ridge | Lasso |\n| :--- | :--- | :--- | :--- |\n| Penalty on weights | none | sum of squares | sum of absolute values |\n| Direct formula available | yes | yes | no |\n| Sets weights exactly to zero | no | no | yes |\n| Handles correlated features | poorly | well | keeps one, drops others |\n| Main benefit | simplicity | stability | feature selection |",
+    "row_summaries": [
+      "In Table 3.5.1 (Section 3.5 Regularisation, PDF page 18), for 'Penalty on weights' — Ordinary least squares: none; Ridge: sum of squares; Lasso: sum of absolute values.",
+      "In Table 3.5.1 (Section 3.5 Regularisation, PDF page 18), for 'Direct formula available' — Ordinary least squares: yes; Ridge: yes; Lasso: no.",
+      "In Table 3.5.1 (Section 3.5 Regularisation, PDF page 18), for 'Sets weights exactly to zero' — Ordinary least squares: no; Ridge: no; Lasso: yes.",
+      "In Table 3.5.1 (Section 3.5 Regularisation, PDF page 18), for 'Handles correlated features' — Ordinary least squares: poorly; Ridge: well; Lasso: keeps one, drops others.",
+      "In Table 3.5.1 (Section 3.5 Regularisation, PDF page 18), for 'Main benefit' — Ordinary least squares: simplicity; Ridge: stability; Lasso: feature selection."
+    ],
+    "asset_filename": "table_3_5_1.png",
+    "asset_path": "assets/tables/table_3_5_1.png",
+    "bbox": [
+      44.3,
+      340.0,
+      452.5,
+      453.6
+    ]
+  },
+  {
+    "table_id": "4.4.1",
+    "label": "Table 4.4.1",
+    "caption": "Table 4.4.1. Generative versus discriminative classification.",
+    "pdf_page": 22,
+    "printed_page": "18",
+    "chapter": "Chapter 4: Linear Models for Classification",
+    "section": "4.4 Generative and Discriminative Approaches",
+    "headers": [
+      "Property",
+      "Generative",
+      "Discriminative"
+    ],
+    "rows": [
+      [
+        "What it learns",
+        "how each class produces data",
+        "where the class boundary lies"
+      ],
+      [
+        "Examples",
+        "Naïve Bayes, discriminant analysis",
+        "logistic regression, SVM, neural nets"
+      ],
+      [
+        "With little data",
+        "often better",
+        "may overfit"
+      ],
+      [
+        "With lots of data",
+        "limited by its assumptions",
+        "usually more accurate"
+      ],
+      [
+        "Can create new examples",
+        "yes",
+        "no"
+      ],
+      [
+        "Missing feature values",
+        "handled naturally",
+        "need filling in first"
+      ]
+    ],
+    "markdown": "| Property | Generative | Discriminative |\n| :--- | :--- | :--- |\n| What it learns | how each class produces data | where the class boundary lies |\n| Examples | Naïve Bayes, discriminant analysis | logistic regression, SVM, neural nets |\n| With little data | often better | may overfit |\n| With lots of data | limited by its assumptions | usually more accurate |\n| Can create new examples | yes | no |\n| Missing feature values | handled naturally | need filling in first |",
+    "row_summaries": [
+      "In Table 4.4.1 (Section 4.4 Generative and Discriminative Approaches, PDF page 22), for 'What it learns' — Generative: how each class produces data; Discriminative: where the class boundary lies.",
+      "In Table 4.4.1 (Section 4.4 Generative and Discriminative Approaches, PDF page 22), for 'Examples' — Generative: Naïve Bayes, discriminant analysis; Discriminative: logistic regression, SVM, neural nets.",
+      "In Table 4.4.1 (Section 4.4 Generative and Discriminative Approaches, PDF page 22), for 'With little data' — Generative: often better; Discriminative: may overfit.",
+      "In Table 4.4.1 (Section 4.4 Generative and Discriminative Approaches, PDF page 22), for 'With lots of data' — Generative: limited by its assumptions; Discriminative: usually more accurate.",
+      "In Table 4.4.1 (Section 4.4 Generative and Discriminative Approaches, PDF page 22), for 'Can create new examples' — Generative: yes; Discriminative: no.",
+      "In Table 4.4.1 (Section 4.4 Generative and Discriminative Approaches, PDF page 22), for 'Missing feature values' — Generative: handled naturally; Discriminative: need filling in first."
+    ],
+    "asset_filename": "table_4_4_1.png",
+    "asset_path": "assets/tables/table_4_4_1.png",
+    "bbox": [
+      67.7,
+      417.3,
+      429.1,
+      577.0
+    ]
+  },
+  {
+    "table_id": "5.3.1",
+    "label": "Table 5.3.1",
+    "caption": "Table 5.3.1. The binary confusion matrix.",
+    "pdf_page": 25,
+    "printed_page": "21",
+    "chapter": "Chapter 5: Model Evaluation and Selection",
+    "section": "5.3 Measuring Classification Performance",
+    "headers": [
+      "Actual \\ Predicted",
+      "Predicted Positive",
+      "Predicted Negative"
+    ],
+    "rows": [
+      [
+        "Actual Positive",
+        "True positive (TP)",
+        "False negative (FN)"
+      ],
+      [
+        "Actual Negative",
+        "False positive (FP)",
+        "True negative (TN)"
+      ]
+    ],
+    "markdown": "| Actual \\ Predicted | Predicted Positive | Predicted Negative |\n| :--- | :--- | :--- |\n| Actual Positive | True positive (TP) | False negative (FN) |\n| Actual Negative | False positive (FP) | True negative (TN) |",
+    "row_summaries": [
+      "In Table 5.3.1 (Section 5.3 Measuring Classification Performance, PDF page 25), when Actual Positive and Predicted Positive, the outcome is True positive (TP).",
+      "In Table 5.3.1 (Section 5.3 Measuring Classification Performance, PDF page 25), when Actual Positive and Predicted Negative, the outcome is False negative (FN).",
+      "In Table 5.3.1 (Section 5.3 Measuring Classification Performance, PDF page 25), when Actual Negative and Predicted Positive, the outcome is False positive (FP).",
+      "In Table 5.3.1 (Section 5.3 Measuring Classification Performance, PDF page 25), when Actual Negative and Predicted Negative, the outcome is True negative (TN)."
+    ],
+    "asset_filename": "table_5_3_1.png",
+    "asset_path": "assets/tables/table_5_3_1.png",
+    "bbox": [
+      122.6,
+      531.4,
+      388.5,
+      622.8
+    ]
+  },
+  {
+    "table_id": "5.3.2",
+    "label": "Table 5.3.2",
+    "caption": "Table 5.3.2. Classification measures derived from the confusion matrix.",
+    "pdf_page": 26,
+    "printed_page": "22",
+    "chapter": "Chapter 5: Model Evaluation and Selection",
+    "section": "5.3 Measuring Classification Performance",
+    "headers": [
+      "Measure",
+      "Calculation",
+      "Question answered"
+    ],
+    "rows": [
+      [
+        "Accuracy",
+        "(TP + TN) / all",
+        "What fraction is correct?"
+      ],
+      [
+        "Precision",
+        "TP / (TP + FP)",
+        "How reliable are the alarms?"
+      ],
+      [
+        "Recall",
+        "TP / (TP + FN)",
+        "How many positives were found?"
+      ],
+      [
+        "Specificity",
+        "TN / (TN + FP)",
+        "How many negatives were cleared?"
+      ],
+      [
+        "F1 score",
+        "harmonic mean of precision and recall",
+        "Balance of the two"
+      ]
+    ],
+    "markdown": "| Measure | Calculation | Question answered |\n| :--- | :--- | :--- |\n| Accuracy | (TP + TN) / all | What fraction is correct? |\n| Precision | TP / (TP + FP) | How reliable are the alarms? |\n| Recall | TP / (TP + FN) | How many positives were found? |\n| Specificity | TN / (TN + FP) | How many negatives were cleared? |\n| F1 score | harmonic mean of precision and recall | Balance of the two |",
+    "row_summaries": [
+      "In Table 5.3.2 (Section 5.3 Measuring Classification Performance, PDF page 26), Accuracy (Measure) has Calculation: (TP + TN) / all; Question answered: What fraction is correct?.",
+      "In Table 5.3.2 (Section 5.3 Measuring Classification Performance, PDF page 26), Precision (Measure) has Calculation: TP / (TP + FP); Question answered: How reliable are the alarms?.",
+      "In Table 5.3.2 (Section 5.3 Measuring Classification Performance, PDF page 26), Recall (Measure) has Calculation: TP / (TP + FN); Question answered: How many positives were found?.",
+      "In Table 5.3.2 (Section 5.3 Measuring Classification Performance, PDF page 26), Specificity (Measure) has Calculation: TN / (TN + FP); Question answered: How many negatives were cleared?.",
+      "In Table 5.3.2 (Section 5.3 Measuring Classification Performance, PDF page 26), F1 score (Measure) has Calculation: harmonic mean of precision and recall; Question answered: Balance of the two."
+    ],
+    "asset_filename": "table_5_3_2.png",
+    "asset_path": "assets/tables/table_5_3_2.png",
+    "bbox": [
+      59.7,
+      223.2,
+      437.1,
+      336.9
+    ]
+  },
+  {
+    "table_id": "5.5.1",
+    "label": "Table 5.5.1",
+    "caption": "Table 5.5.1. Reading training and validation errors.",
+    "pdf_page": 28,
+    "printed_page": "24",
+    "chapter": "Chapter 5: Model Evaluation and Selection",
+    "section": "5.5 Diagnosing Problems",
+    "headers": [
+      "Training error",
+      "Validation error",
+      "Diagnosis",
+      "Remedies"
+    ],
+    "rows": [
+      [
+        "High",
+        "High",
+        "Underfitting (high bias)",
+        "richer features, more flexible model, less regularisation, longer training"
+      ],
+      [
+        "Low",
+        "High",
+        "Overfitting (high variance)",
+        "more data, regularisation, simpler model, early stopping, augmentation"
+      ],
+      [
+        "Low",
+        "Low and close",
+        "Good fit",
+        "confirm once on the test set"
+      ]
+    ],
+    "markdown": "| Training error | Validation error | Diagnosis | Remedies |\n| :--- | :--- | :--- | :--- |\n| High | High | Underfitting (high bias) | richer features, more flexible model, less regularisation, longer training |\n| Low | High | Overfitting (high variance) | more data, regularisation, simpler model, early stopping, augmentation |\n| Low | Low and close | Good fit | confirm once on the test set |",
+    "row_summaries": [
+      "In Table 5.5.1 (Section 5.5 Diagnosing Problems, PDF page 28), High (Training error) has Validation error: High; Diagnosis: Underfitting (high bias); Remedies: richer features, more flexible model, less regularisation, longer training.",
+      "In Table 5.5.1 (Section 5.5 Diagnosing Problems, PDF page 28), Low (Training error) has Validation error: High; Diagnosis: Overfitting (high variance); Remedies: more data, regularisation, simpler model, early stopping, augmentation.",
+      "In Table 5.5.1 (Section 5.5 Diagnosing Problems, PDF page 28), Low (Training error) has Validation error: Low and close; Diagnosis: Good fit; Remedies: confirm once on the test set."
+    ],
+    "asset_filename": "table_5_5_1.png",
+    "asset_path": "assets/tables/table_5_5_1.png",
+    "bbox": [
+      60.3,
+      49.5,
+      436.5,
+      197.7
+    ]
+  },
+  {
+    "table_id": "6.1.1",
+    "label": "Table 6.1.1",
+    "caption": "Table 6.1.1. Common distance measures and where they are used.",
+    "pdf_page": 30,
+    "printed_page": "26",
+    "chapter": "Chapter 6: Nearest Neighbours and Naïve Bayes",
+    "section": "6.1 k-Nearest Neighbours",
+    "headers": [
+      "Distance",
+      "Idea",
+      "Typical use"
+    ],
+    "rows": [
+      [
+        "Euclidean",
+        "straight-line distance",
+        "continuous measurements"
+      ],
+      [
+        "Manhattan",
+        "sum of differences along each axis",
+        "grid-like data, robustness to outliers"
+      ],
+      [
+        "Cosine",
+        "difference in direction only",
+        "documents, word and image embeddings"
+      ],
+      [
+        "Hamming",
+        "number of positions that differ",
+        "binary codes, categorical data"
+      ]
+    ],
+    "markdown": "| Distance | Idea | Typical use |\n| :--- | :--- | :--- |\n| Euclidean | straight-line distance | continuous measurements |\n| Manhattan | sum of differences along each axis | grid-like data, robustness to outliers |\n| Cosine | difference in direction only | documents, word and image embeddings |\n| Hamming | number of positions that differ | binary codes, categorical data |",
+    "row_summaries": [
+      "In Table 6.1.1 (Section 6.1 k-Nearest Neighbours, PDF page 30), Euclidean (Distance) has Idea: straight-line distance; Typical use: continuous measurements.",
+      "In Table 6.1.1 (Section 6.1 k-Nearest Neighbours, PDF page 30), Manhattan (Distance) has Idea: sum of differences along each axis; Typical use: grid-like data, robustness to outliers.",
+      "In Table 6.1.1 (Section 6.1 k-Nearest Neighbours, PDF page 30), Cosine (Distance) has Idea: difference in direction only; Typical use: documents, word and image embeddings.",
+      "In Table 6.1.1 (Section 6.1 k-Nearest Neighbours, PDF page 30), Hamming (Distance) has Idea: number of positions that differ; Typical use: binary codes, categorical data."
+    ],
+    "asset_filename": "table_6_1_1.png",
+    "asset_path": "assets/tables/table_6_1_1.png",
+    "bbox": [
+      67.7,
+      113.6,
+      429.1,
+      250.3
+    ]
+  },
+  {
+    "table_id": "6.2.1",
+    "label": "Table 6.2.1",
+    "caption": "Table 6.2.1. k-nearest neighbours versus Naïve Bayes.",
+    "pdf_page": 31,
+    "printed_page": "27",
+    "chapter": "Chapter 6: Nearest Neighbours and Naïve Bayes",
+    "section": "6.2 Naïve Bayes",
+    "headers": [
+      "Property",
+      "k-NN",
+      "Naïve Bayes"
+    ],
+    "rows": [
+      [
+        "Training effort",
+        "none (stores data)",
+        "one pass of counting"
+      ],
+      [
+        "Prediction effort",
+        "high (compares with all data)",
+        "very low"
+      ],
+      [
+        "Main assumption",
+        "similar inputs, similar outputs",
+        "features independent within class"
+      ],
+      [
+        "Needs feature scaling",
+        "yes",
+        "no"
+      ],
+      [
+        "Many features",
+        "struggles",
+        "handles well"
+      ],
+      [
+        "Typical strength",
+        "flexible boundaries",
+        "text classification"
+      ]
+    ],
+    "markdown": "| Property | k-NN | Naïve Bayes |\n| :--- | :--- | :--- |\n| Training effort | none (stores data) | one pass of counting |\n| Prediction effort | high (compares with all data) | very low |\n| Main assumption | similar inputs, similar outputs | features independent within class |\n| Needs feature scaling | yes | no |\n| Many features | struggles | handles well |\n| Typical strength | flexible boundaries | text classification |",
+    "row_summaries": [
+      "In Table 6.2.1 (Section 6.2 Naïve Bayes, PDF page 31), for 'Training effort' — k-NN: none (stores data); Naïve Bayes: one pass of counting.",
+      "In Table 6.2.1 (Section 6.2 Naïve Bayes, PDF page 31), for 'Prediction effort' — k-NN: high (compares with all data); Naïve Bayes: very low.",
+      "In Table 6.2.1 (Section 6.2 Naïve Bayes, PDF page 31), for 'Main assumption' — k-NN: similar inputs, similar outputs; Naïve Bayes: features independent within class.",
+      "In Table 6.2.1 (Section 6.2 Naïve Bayes, PDF page 31), for 'Needs feature scaling' — k-NN: yes; Naïve Bayes: no.",
+      "In Table 6.2.1 (Section 6.2 Naïve Bayes, PDF page 31), for 'Many features' — k-NN: struggles; Naïve Bayes: handles well.",
+      "In Table 6.2.1 (Section 6.2 Naïve Bayes, PDF page 31), for 'Typical strength' — k-NN: flexible boundaries; Naïve Bayes: text classification."
+    ],
+    "asset_filename": "table_6_2_1.png",
+    "asset_path": "assets/tables/table_6_2_1.png",
+    "bbox": [
+      64.2,
+      433.8,
+      447.0,
+      559.1
+    ]
+  },
+  {
+    "table_id": "7.2.1",
+    "label": "Table 7.2.1",
+    "caption": "Table 7.2.1. Bagging versus boosting.",
+    "pdf_page": 35,
+    "printed_page": "31",
+    "chapter": "Chapter 7: Trees, Ensembles and Support Vector Machines",
+    "section": "7.2 Ensemble Methods",
+    "headers": [
+      "Property",
+      "Bagging / random forest",
+      "Gradient boosting"
+    ],
+    "rows": [
+      [
+        "How learners are trained",
+        "independently, in parallel",
+        "one after another"
+      ],
+      [
+        "Typical base learner",
+        "deep trees",
+        "shallow trees"
+      ],
+      [
+        "Mainly reduces",
+        "variance",
+        "bias"
+      ],
+      [
+        "Risk of overfitting",
+        "low",
+        "higher; needs early stopping"
+      ],
+      [
+        "Key settings",
+        "number of trees, features per split",
+        "number of trees, depth, learning rate"
+      ]
+    ],
+    "markdown": "| Property | Bagging / random forest | Gradient boosting |\n| :--- | :--- | :--- |\n| How learners are trained | independently, in parallel | one after another |\n| Typical base learner | deep trees | shallow trees |\n| Mainly reduces | variance | bias |\n| Risk of overfitting | low | higher; needs early stopping |\n| Key settings | number of trees, features per split | number of trees, depth, learning rate |",
+    "row_summaries": [
+      "In Table 7.2.1 (Section 7.2 Ensemble Methods, PDF page 35), for 'How learners are trained' — Bagging / random forest: independently, in parallel; Gradient boosting: one after another.",
+      "In Table 7.2.1 (Section 7.2 Ensemble Methods, PDF page 35), for 'Typical base learner' — Bagging / random forest: deep trees; Gradient boosting: shallow trees.",
+      "In Table 7.2.1 (Section 7.2 Ensemble Methods, PDF page 35), for 'Mainly reduces' — Bagging / random forest: variance; Gradient boosting: bias.",
+      "In Table 7.2.1 (Section 7.2 Ensemble Methods, PDF page 35), for 'Risk of overfitting' — Bagging / random forest: low; Gradient boosting: higher; needs early stopping.",
+      "In Table 7.2.1 (Section 7.2 Ensemble Methods, PDF page 35), for 'Key settings' — Bagging / random forest: number of trees, features per split; Gradient boosting: number of trees, depth, learning rate."
+    ],
+    "asset_filename": "table_7_2_1.png",
+    "asset_path": "assets/tables/table_7_2_1.png",
+    "bbox": [
+      44.8,
+      281.3,
+      466.4,
+      395.0
+    ]
+  },
+  {
+    "table_id": "7.3.1",
+    "label": "Table 7.3.1",
+    "caption": "Table 7.3.1. Common kernels.",
+    "pdf_page": 36,
+    "printed_page": "32",
+    "chapter": "Chapter 7: Trees, Ensembles and Support Vector Machines",
+    "section": "7.3 Support Vector Machines",
+    "headers": [
+      "Kernel",
+      "Effect",
+      "Settings to tune"
+    ],
+    "rows": [
+      [
+        "Linear",
+        "straight boundaries in the original space",
+        "C only"
+      ],
+      [
+        "Polynomial",
+        "boundaries built from feature interactions",
+        "degree, C"
+      ],
+      [
+        "Radial basis function",
+        "smooth, flexible, local boundaries",
+        "width (gamma), C"
+      ]
+    ],
+    "markdown": "| Kernel | Effect | Settings to tune |\n| :--- | :--- | :--- |\n| Linear | straight boundaries in the original space | C only |\n| Polynomial | boundaries built from feature interactions | degree, C |\n| Radial basis function | smooth, flexible, local boundaries | width (gamma), C |",
+    "row_summaries": [
+      "In Table 7.3.1 (Section 7.3 Support Vector Machines, PDF page 36), Linear (Kernel) has Effect: straight boundaries in the original space; Settings to tune: C only.",
+      "In Table 7.3.1 (Section 7.3 Support Vector Machines, PDF page 36), Polynomial (Kernel) has Effect: boundaries built from feature interactions; Settings to tune: degree, C.",
+      "In Table 7.3.1 (Section 7.3 Support Vector Machines, PDF page 36), Radial basis function (Kernel) has Effect: smooth, flexible, local boundaries; Settings to tune: width (gamma), C."
+    ],
+    "asset_filename": "table_7_3_1.png",
+    "asset_path": "assets/tables/table_7_3_1.png",
+    "bbox": [
+      67.7,
+      449.9,
+      429.1,
+      575.1
+    ]
+  },
+  {
+    "table_id": "8.2.1",
+    "label": "Table 8.2.1",
+    "caption": "Table 8.2.1. Activation functions at a glance.",
+    "pdf_page": 40,
+    "printed_page": "36",
+    "chapter": "Chapter 8: Neural Networks",
+    "section": "8.2 Activation Functions",
+    "headers": [
+      "Name",
+      "Output range",
+      "Typical role and notes"
+    ],
+    "rows": [
+      [
+        "Sigmoid",
+        "0 to 1",
+        "output for binary classification; saturates"
+      ],
+      [
+        "tanh",
+        "−1 to 1",
+        "centred on zero; saturates; common in recurrent nets"
+      ],
+      [
+        "ReLU",
+        "0 upwards",
+        "default for hidden layers; fast and simple"
+      ],
+      [
+        "Leaky ReLU",
+        "all values",
+        "small slope for negatives avoids “dead” units"
+      ],
+      [
+        "Softmax",
+        "0 to 1, sums to 1",
+        "output layer for multiclass classification"
+      ]
+    ],
+    "markdown": "| Name | Output range | Typical role and notes |\n| :--- | :--- | :--- |\n| Sigmoid | 0 to 1 | output for binary classification; saturates |\n| tanh | −1 to 1 | centred on zero; saturates; common in recurrent nets |\n| ReLU | 0 upwards | default for hidden layers; fast and simple |\n| Leaky ReLU | all values | small slope for negatives avoids “dead” units |\n| Softmax | 0 to 1, sums to 1 | output layer for multiclass classification |",
+    "row_summaries": [
+      "In Table 8.2.1 (Section 8.2 Activation Functions, PDF page 40), Sigmoid (Name) has Output range: 0 to 1; Typical role and notes: output for binary classification; saturates.",
+      "In Table 8.2.1 (Section 8.2 Activation Functions, PDF page 40), tanh (Name) has Output range: −1 to 1; Typical role and notes: centred on zero; saturates; common in recurrent nets.",
+      "In Table 8.2.1 (Section 8.2 Activation Functions, PDF page 40), ReLU (Name) has Output range: 0 upwards; Typical role and notes: default for hidden layers; fast and simple.",
+      "In Table 8.2.1 (Section 8.2 Activation Functions, PDF page 40), Leaky ReLU (Name) has Output range: all values; Typical role and notes: small slope for negatives avoids “dead” units.",
+      "In Table 8.2.1 (Section 8.2 Activation Functions, PDF page 40), Softmax (Name) has Output range: 0 to 1, sums to 1; Typical role and notes: output layer for multiclass classification."
+    ],
+    "asset_filename": "table_8_2_1.png",
+    "asset_path": "assets/tables/table_8_2_1.png",
+    "bbox": [
+      70.5,
+      49.5,
+      426.3,
+      174.7
+    ]
+  },
+  {
+    "table_id": "9.3.1",
+    "label": "Table 9.3.1",
+    "caption": "Table 9.3.1. Summary of the unsupervised methods in this chapter.",
+    "pdf_page": 46,
+    "printed_page": "42",
+    "chapter": "Chapter 9: Unsupervised Learning",
+    "section": "9.3 Dimensionality Reduction",
+    "headers": [
+      "Method",
+      "Output",
+      "How it is fitted",
+      "Main choice"
+    ],
+    "rows": [
+      [
+        "k-means",
+        "one cluster per example",
+        "assign–update rounds",
+        "number of clusters"
+      ],
+      [
+        "Gaussian mixture",
+        "membership probabilities",
+        "expectation–maximisation",
+        "number and shape of components"
+      ],
+      [
+        "DBSCAN",
+        "clusters of any shape, plus noise",
+        "density search",
+        "neighbourhood size"
+      ],
+      [
+        "PCA",
+        "compact coordinates",
+        "eigendecomposition",
+        "number of components"
+      ],
+      [
+        "Autoencoder",
+        "learned compact code",
+        "back-propagation",
+        "size of the bottleneck"
+      ]
+    ],
+    "markdown": "| Method | Output | How it is fitted | Main choice |\n| :--- | :--- | :--- | :--- |\n| k-means | one cluster per example | assign–update rounds | number of clusters |\n| Gaussian mixture | membership probabilities | expectation–maximisation | number and shape of components |\n| DBSCAN | clusters of any shape, plus noise | density search | neighbourhood size |\n| PCA | compact coordinates | eigendecomposition | number of components |\n| Autoencoder | learned compact code | back-propagation | size of the bottleneck |",
+    "row_summaries": [
+      "In Table 9.3.1 (Section 9.3 Dimensionality Reduction, PDF page 46), k-means (Method) has Output: one cluster per example; How it is fitted: assign–update rounds; Main choice: number of clusters.",
+      "In Table 9.3.1 (Section 9.3 Dimensionality Reduction, PDF page 46), Gaussian mixture (Method) has Output: membership probabilities; How it is fitted: expectation–maximisation; Main choice: number and shape of components.",
+      "In Table 9.3.1 (Section 9.3 Dimensionality Reduction, PDF page 46), DBSCAN (Method) has Output: clusters of any shape, plus noise; How it is fitted: density search; Main choice: neighbourhood size.",
+      "In Table 9.3.1 (Section 9.3 Dimensionality Reduction, PDF page 46), PCA (Method) has Output: compact coordinates; How it is fitted: eigendecomposition; Main choice: number of components.",
+      "In Table 9.3.1 (Section 9.3 Dimensionality Reduction, PDF page 46), Autoencoder (Method) has Output: learned compact code; How it is fitted: back-propagation; Main choice: size of the bottleneck."
+    ],
+    "asset_filename": "table_9_3_1.png",
+    "asset_path": "assets/tables/table_9_3_1.png",
+    "bbox": [
+      64.6,
+      155.6,
+      432.2,
+      326.8
+    ]
+  },
+  {
+    "table_id": "A.1.1",
+    "label": "Table A.1.1",
+    "caption": "Table A.1.1. A practical guide to the algorithms in this book.",
+    "pdf_page": 47,
+    "printed_page": "43",
+    "chapter": "Appendix A: Practical Guide and Further Reading",
+    "section": "A.1 Algorithm Selection Guide",
+    "headers": [
+      "Algorithm",
+      "Interpretability",
+      "Needs scaling",
+      "Scales to big data",
+      "Best suited for"
+    ],
+    "rows": [
+      [
+        "Linear / logistic regression",
+        "high",
+        "yes",
+        "yes",
+        "baselines, explanation, many sparse features"
+      ],
+      [
+        "k-nearest neighbours",
+        "medium",
+        "yes",
+        "slow",
+        "small, low-dimensional data"
+      ],
+      [
+        "Naïve Bayes",
+        "medium",
+        "no",
+        "yes",
+        "text classification"
+      ],
+      [
+        "Decision tree",
+        "high",
+        "no",
+        "yes",
+        "readable rules, mixed feature types"
+      ],
+      [
+        "Random forest",
+        "medium",
+        "no",
+        "yes",
+        "robust default for tables"
+      ],
+      [
+        "Gradient boosting",
+        "low",
+        "no",
+        "yes",
+        "highest accuracy on tables"
+      ],
+      [
+        "Kernel SVM",
+        "low",
+        "yes",
+        "slow",
+        "medium-sized, high-dimensional data"
+      ],
+      [
+        "Neural network",
+        "low",
+        "yes",
+        "yes",
+        "images, audio, text, very large data"
+      ]
+    ],
+    "markdown": "| Algorithm | Interpretability | Needs scaling | Scales to big data | Best suited for |\n| :--- | :--- | :--- | :--- | :--- |\n| Linear / logistic regression | high | yes | yes | baselines, explanation, many sparse features |\n| k-nearest neighbours | medium | yes | slow | small, low-dimensional data |\n| Naïve Bayes | medium | no | yes | text classification |\n| Decision tree | high | no | yes | readable rules, mixed feature types |\n| Random forest | medium | no | yes | robust default for tables |\n| Gradient boosting | low | no | yes | highest accuracy on tables |\n| Kernel SVM | low | yes | slow | medium-sized, high-dimensional data |\n| Neural network | low | yes | yes | images, audio, text, very large data |",
+    "row_summaries": [
+      "In Table A.1.1 (Section A.1 Algorithm Selection Guide, PDF page 47), Linear / logistic regression (Algorithm) has Interpretability: high; Needs scaling: yes; Scales to big data: yes; Best suited for: baselines, explanation, many sparse features.",
+      "In Table A.1.1 (Section A.1 Algorithm Selection Guide, PDF page 47), k-nearest neighbours (Algorithm) has Interpretability: medium; Needs scaling: yes; Scales to big data: slow; Best suited for: small, low-dimensional data.",
+      "In Table A.1.1 (Section A.1 Algorithm Selection Guide, PDF page 47), Naïve Bayes (Algorithm) has Interpretability: medium; Needs scaling: no; Scales to big data: yes; Best suited for: text classification.",
+      "In Table A.1.1 (Section A.1 Algorithm Selection Guide, PDF page 47), Decision tree (Algorithm) has Interpretability: high; Needs scaling: no; Scales to big data: yes; Best suited for: readable rules, mixed feature types.",
+      "In Table A.1.1 (Section A.1 Algorithm Selection Guide, PDF page 47), Random forest (Algorithm) has Interpretability: medium; Needs scaling: no; Scales to big data: yes; Best suited for: robust default for tables.",
+      "In Table A.1.1 (Section A.1 Algorithm Selection Guide, PDF page 47), Gradient boosting (Algorithm) has Interpretability: low; Needs scaling: no; Scales to big data: yes; Best suited for: highest accuracy on tables.",
+      "In Table A.1.1 (Section A.1 Algorithm Selection Guide, PDF page 47), Kernel SVM (Algorithm) has Interpretability: low; Needs scaling: yes; Scales to big data: slow; Best suited for: medium-sized, high-dimensional data.",
+      "In Table A.1.1 (Section A.1 Algorithm Selection Guide, PDF page 47), Neural network (Algorithm) has Interpretability: low; Needs scaling: yes; Scales to big data: yes; Best suited for: images, audio, text, very large data."
+    ],
+    "asset_filename": "table_a_1_1.png",
+    "asset_path": "assets/tables/table_a_1_1.png",
+    "bbox": [
+      65.8,
+      226.3,
+      445.4,
+      443.6
+    ]
+  }
+]
