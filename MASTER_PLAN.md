@@ -446,10 +446,10 @@ niduslab-pdf-rag/
 - [x] Verify top-3 retrieval recall on all 4 of Mr. X's disaster questions + sample formula/definition queries.
 
 ### Phase 3 — Sandboxed Python Math Tool & Grounded Gemini RAG Agent
-- [ ] Read `gemini-api-dev` skill & Gemini MCP docs (`interactions`, `function-calling`, `streaming`) before writing `gemini_client.py`.
-- [ ] Implement `math_tool.py` (AST-safe Python expression evaluator + `sigmoid`, `softmax`, `f1_score`, `bayes_posterior`).
-- [ ] Implement `gemini_client.py` (`gemini-4-hydrogen` primary + `gemini-3.5-flash-lite` fallback via `google-genai` Interactions API) with tool execution loop and SSE streaming.
-- [ ] Implement `rag_service.py` with strict grounding, explicit false-premise refutation, `"I don't know"` + `sources: []` refusal logic, and verified source metadata formatting (`page` in `1..48`, `type`, `label`).
+- [x] Read `gemini-api-dev` skill & Gemini MCP docs (`interactions`, `function-calling`, `streaming`) before writing `gemini_client.py`.
+- [x] Implement `math_tool.py` (AST-safe Python expression evaluator + `sigmoid`, `softmax`, `f1_score`, `bayes_posterior`).
+- [x] Implement `gemini_client.py` (`gemini-4-hydrogen` primary + `gemini-3.5-flash-lite` fallback via `google-genai` Interactions API) with tool execution loop and SSE streaming.
+- [x] Implement `rag_service.py` with strict grounding, explicit false-premise refutation, `"I don't know"` + `sources: []` refusal logic, and verified source metadata formatting (`page` in `1..48`, `type`, `label`).
 
 ### Phase 4 — FastAPI Backend & Supabase Persistence
 - [ ] Author `supabase/schema.sql` and test provisioning on Supabase Free Tier.
