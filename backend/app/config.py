@@ -65,7 +65,15 @@ class Settings(BaseSettings):
     @property
     def resolved_pdf_path(self) -> Path:
         path = Path(self.pdf_path)
-        return path if path.is_absolute() else (REPO_ROOT / path).resolve()
+        if path.is_absolute():
+            return path
+        repo_candidate = (REPO_ROOT / path).resolve()
+        if repo_candidate.is_file():
+            return repo_candidate
+        data_candidate = (DATA_DIR / path.name).resolve()
+        if data_candidate.is_file():
+            return data_candidate
+        return repo_candidate
 
     @property
     def resolved_local_db_path(self) -> Path:

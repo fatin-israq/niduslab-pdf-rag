@@ -72,11 +72,11 @@ flowchart TD
 flowchart LR
     USER["Browser / Grading Script"]
 
-    subgraph FRONTEND["Frontend (Next.js 16 — Local :3000 or Vercel Hobby)"]
+    subgraph FRONTEND["Frontend Service (Next.js 16 — Local :3000 or Vercel Services)"]
         UI["Editorial Chat Workspace\n• Streaming Markdown + KaTeX\n• Expandable Python Math Pill\n• Side-by-Side Visual Source Inspector"]
     end
 
-    subgraph BACKEND["Backend (FastAPI — Local :8000 or HF Spaces Docker :7860)"]
+    subgraph BACKEND["Backend Service (FastAPI — Local :8000 or Vercel Container Service)"]
         API["FastAPI App (main.py)\n• POST /ask\n• POST /api/chat/stream\n• /api/sessions*\n• /api/assets/* & /api/pdf/page/*"]
         LOCAL_AI["Local ONNX Models (Pre-warmed)\nbge-small-en-v1.5 + ms-marco-MiniLM\n+ FAISS / BM25 Index (176 chunks)"]
     end

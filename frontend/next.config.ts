@@ -36,11 +36,18 @@ function loadRootPublicEnv(): Record<string, string> {
     }
   }
 
+  const explicitApiUrl = process.env.NEXT_PUBLIC_API_URL;
+  const resolvedApiUrl =
+    explicitApiUrl !== undefined
+      ? explicitApiUrl === "/" || explicitApiUrl === "same-origin"
+        ? ""
+        : explicitApiUrl
+      : process.env.VERCEL === "1"
+        ? ""
+        : result.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
   return {
-    NEXT_PUBLIC_API_URL:
-      process.env.NEXT_PUBLIC_API_URL ||
-      result.NEXT_PUBLIC_API_URL ||
-      "http://localhost:8000",
+    NEXT_PUBLIC_API_URL: resolvedApiUrl,
     NEXT_PUBLIC_SUPABASE_URL:
       process.env.NEXT_PUBLIC_SUPABASE_URL ||
       result.NEXT_PUBLIC_SUPABASE_URL ||

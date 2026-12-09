@@ -1,0 +1,49 @@
+# ==============================================================================
+# NidusLab PDF RAG Chatbot — Vercel Services Backend Container Image
+# Build context: `backend/` (declared via `services.backend.root` in vercel.json)
+#
+# Pre-warms both local fastembed ONNX models at build time so cold starts never
+# download weights at runtime, and serves HTTP on ${PORT:-80} per Vercel's
+# container runtime contract.
+# ==============================================================================
+
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    PYTHONPATH=/app \
+    FASTEMBED_CACHE_PATH=/app/.cache/fastembed \
+    PDF_PATH=/app/backend/data/Machine_Learning_Essentials.pdf \
+    LOCAL_DB_PATH=/tmp/local_chat.sqlite3
+
+# OpenMP runtime needed by faiss-cpu
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    libgomp1 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Install Python dependencies first for layer caching
+COPY requirements.txt /app/backend/requirements.txt
+RUN pip install --upgrade pip \
+    && pip install --no-cache-dir -r /app/backend/requirements.txt
+
+# Pre-warm local fastembed ONNX embedding & cross-encoder reranker models
+RUN mkdir -p "${FASTEMBED_CACHE_PATH}" && python -c "\
+from fastembed import TextEmbedding; \
+from fastembed.rerank.cross_encoder import TextCrossEncoder; \
+cache = '/app/.cache/fastembed'; \
+list(TextEmbedding(model_name='BAAI/bge-small-en-v1.5', cache_dir=cache).query_embed(['warmup'])); \
+list(TextCrossEncoder(model_name='Xenova/ms-marco-MiniLM-L-6-v2', cache_dir=cache).rerank('warmup', ['warmup passage'])); \
+print('Pre-warmed fastembed ONNX models successfully.')"
+
+# Copy backend application code, scripts, and committed RAG artifacts + PDF
+COPY app /app/backend/app
+COPY data /app/backend/data
+COPY scripts /app/backend/scripts
+
+EXPOSE 80
+
+# Vercel Container Runtime routes traffic to port 80 by default (or $PORT if overridden)
+CMD ["sh", "-c", "uvicorn backend.app.main:app --host 0.0.0.0 --port ${PORT:-80}"]

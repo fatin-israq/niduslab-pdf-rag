@@ -190,34 +190,26 @@ To enable Supabase Free Tier:
 
 ---
 
-## Free Cloud Deployment (Hugging Face Spaces + Vercel Hobby)
+## Free Cloud Deployment (Full-Stack on Vercel Hobby)
 
-You can deploy the entire stack for **\$0/month** without changing any application code:
+This repository is pre-configured with [`vercel.json`](vercel.json) using **Vercel Services (Beta, available on Hobby)** to deploy **both the Next.js frontend and the FastAPI backend** into a single Vercel project under one unified URL (`POST /ask`, `GET /health`, and `/api/*` route directly to the FastAPI container service; all other paths route to Next.js, so frontend-to-backend calls are same-origin with zero CORS configuration).
 
-### 1. Deploy Backend to Hugging Face Spaces (Free Docker SDK)
+### Deploy Everything on Vercel Hobby (\$0/month)
 
-`backend/Dockerfile` already runs as non-root UID `1000`, pre-warms both `fastembed` ONNX models during image build, and listens on `${PORT:-8000}`.
+1. Import this GitHub repository at [vercel.com/new](https://vercel.com/new) using the **repository root** (do not change Root Directory — `vercel.json` declares `frontend/` and `backend/` services automatically).
+2. Add Environment Variables in Vercel Project Settings:
+   - **Required Secret**: `GEMINI_API_KEY`
+   - **Recommended Config**: `GEMINI_PRIMARY_MODEL=gemini-4-hydrogen`, `GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite`
+   - **Optional Supabase Persistence & Auth**: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - *(Note: `NEXT_PUBLIC_API_URL` automatically defaults to same-origin `""` on Vercel; leave it unset or set it to `"/"`.)*
+3. Deploy — Vercel builds the Next.js frontend and builds [`backend/Dockerfile.vercel`](backend/Dockerfile.vercel) with pre-warmed `fastembed` ONNX models on Fluid Compute (Hobby provides **2 GB RAM / 1 vCPU** and **300s max duration**).
+4. Verify live endpoints:
+   - `GET https://<your-app>.vercel.app/health` -> `"status": "ok"`, `"chunk_count": 176`
+   - `POST https://<your-app>.vercel.app/ask` -> exact NidusLab JSON contract
+   - `https://<your-app>.vercel.app/` -> full Next.js chat workspace with side-by-side visual figure/table inspector
 
-1. Create a new Space on [huggingface.co/spaces](https://huggingface.co/spaces) with **SDK = Docker (Blank)** and **Hardware = CPU basic (free)**.
-2. In your Space **Settings -> Variables and secrets**:
-   - **Secrets**: `GEMINI_API_KEY`, and optionally `SUPABASE_SERVICE_ROLE_KEY`.
-   - **Variables**:
-     - `PORT=7860`
-     - `GEMINI_PRIMARY_MODEL=gemini-4-hydrogen`
-     - `GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite`
-     - `CORS_ORIGINS=https://<your-vercel-app>.vercel.app,http://localhost:3000`
-     - *(Optional)* `SUPABASE_URL`, `SUPABASE_ANON_KEY`
-3. Push the backend context (`Dockerfile` copied from `backend/Dockerfile`, `Machine_Learning_Essentials.pdf`, and `backend/`) to your Space git repo with a `README.md` frontmatter header setting `sdk: docker` and `app_port: 7860`.
-4. Verify `GET https://<your-user>-<your-space>.hf.space/health` returns `"status": "ok"` and `"chunk_count": 176`, and test `POST https://<your-user>-<your-space>.hf.space/ask`.
-
-### 2. Deploy Frontend to Vercel Hobby (Free)
-
-1. Import this GitHub repository in [vercel.com/new](https://vercel.com/new).
-2. Set **Root Directory** to `frontend` (Framework Preset auto-detects **Next.js**).
-3. Add Environment Variables:
-   - `NEXT_PUBLIC_API_URL=https://<your-user>-<your-space>.hf.space`
-   - *(Optional, for account login UI)* `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-4. Deploy, copy your production `https://<your-app>.vercel.app` URL, and confirm it is listed in the HF Space's `CORS_ORIGINS` variable.
+> [!TIP]
+> Prefer deploying the backend separately on **Hugging Face Spaces (Free Docker SDK)**? [`backend/Dockerfile`](backend/Dockerfile) also runs standalone as non-root UID `1000` on `${PORT:-8000}` (`PORT=7860` on HF Spaces), and you can point `NEXT_PUBLIC_API_URL` at your Space URL.
 
 ---
 

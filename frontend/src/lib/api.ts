@@ -10,9 +10,13 @@ import type {
   SessionRecord,
 } from "./types";
 
-export const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_URL?.trim() || "http://localhost:8000"
-).replace(/\/+$/, "");
+const rawApiUrl = process.env.NEXT_PUBLIC_API_URL;
+export const API_BASE_URL =
+  rawApiUrl === undefined
+    ? "http://localhost:8000"
+    : ["", "/", "same-origin"].includes(rawApiUrl.trim())
+      ? ""
+      : rawApiUrl.trim().replace(/\/+$/, "");
 
 export function resolveBackendAssetUrl(assetPath?: string | null): string | null {
   if (!assetPath) return null;
