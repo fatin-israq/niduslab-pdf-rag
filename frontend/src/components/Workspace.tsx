@@ -234,6 +234,12 @@ export function Workspace() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [handleNewChat]);
 
+  const handleOpenInspectorTab = useCallback((tab: InspectorTab) => {
+    setInspectorTab(tab);
+    setInspectorOpen(true);
+    setMobileSidebarOpen(false);
+  }, []);
+
   const handleSelectSession = useCallback(
     async (sessionId: string) => {
       abortRef.current?.abort();
@@ -626,6 +632,7 @@ export function Workspace() {
         onDeleteSession={handleDeleteSession}
         onOpenAuthModal={() => setAuthModalOpen(true)}
         onSignOut={handleSignOut}
+        onOpenLibrary={() => handleOpenInspectorTab("pdf")}
       />
 
       <ChatCanvas
@@ -637,9 +644,11 @@ export function Workspace() {
         inspectorBadgeCount={inspectorSources.length}
         activeSourceKey={activeSourceKey}
         health={health}
+        user={user}
         onOpenSidebar={() => setDesktopSidebarOpen(true)}
         onOpenMobileSidebar={() => setMobileSidebarOpen(true)}
         onToggleInspector={() => setInspectorOpen((prev) => !prev)}
+        onOpenLibrary={() => handleOpenInspectorTab("pdf")}
         onSendMessage={(q) => void handleSendMessage(q)}
         onStopStreaming={handleStopStreaming}
         onSelectSource={handleSelectSource}

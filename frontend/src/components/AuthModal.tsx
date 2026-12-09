@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import { BrandIcon } from "./BrandIcon";
 
 interface AuthModalProps {
   open: boolean;
@@ -137,23 +138,26 @@ function AuthModalDialog({
       <div className="w-full max-w-md rounded-2xl border border-[var(--border-strong)] bg-[var(--surface-card)] p-6 shadow-2xl">
         {/* Header */}
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <h2
-              id="auth-modal-title"
-              className="font-serif text-xl font-semibold tracking-tight text-[var(--ink-primary)]"
-            >
-              {mode === "signin"
-                ? "Sign in to save progress"
-                : "Create a free account"}
-            </h2>
-            <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
-              Sync your grounded reading history across devices.
-              {guestSessionCount > 0
-                ? ` Your ${guestSessionCount} guest ${
-                    guestSessionCount === 1 ? "chat" : "chats"
-                  } will be claimed automatically.`
-                : " Any guest chats in this browser will be claimed automatically."}
-            </p>
+          <div className="flex items-start gap-3">
+            <BrandIcon variant="badge" className="mt-0.5 h-9 w-9 shrink-0" />
+            <div>
+              <h2
+                id="auth-modal-title"
+                className="font-serif text-xl font-semibold tracking-tight text-[var(--ink-primary)]"
+              >
+                {mode === "signin"
+                  ? "Sign in to NidusLab"
+                  : "Create a free account"}
+              </h2>
+              <p className="mt-1 text-sm leading-relaxed text-[var(--ink-secondary)]">
+                Sync your grounded reading history across devices.
+                {guestSessionCount > 0
+                  ? ` Your ${guestSessionCount} guest ${
+                      guestSessionCount === 1 ? "chat" : "chats"
+                    } will be claimed automatically.`
+                  : " Any guest chats in this browser will be claimed automatically."}
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -297,7 +301,7 @@ function AuthModalDialog({
           <button
             type="submit"
             disabled={!supabaseConfigured || submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--ink-primary)] px-4 py-2.5 text-sm font-medium text-[var(--surface-page)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--accent-amber)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-amber-hover)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {submitting ? (
               <>

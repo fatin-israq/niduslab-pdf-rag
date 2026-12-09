@@ -3,91 +3,79 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ==========================================================================
-   Editorial AI Workspace Theme Tokens
-   Light: Warm Parchment (#FAF9F6) | Dark: Crisp Obsidian (#111214)
+   NidusLab Editorial AI Workspace Theme Tokens
+   3-Tier Surface Separation:
+   Dark (Default): Main #191919 | Sidebar #21211F | Chatbox #30302E
+   Light:          Main #FAF8F4 | Sidebar #F0EDE6 | Chatbox #FFFFFF
+   Signature Accent: Warm Terracotta (#D97757 dark / #C96442 light)
    ========================================================================== */
 
 :root {
-  --surface-page: #faf9f6;
-  --surface-sidebar: #f3f1ec;
+  --surface-page: #faf8f4;
+  --surface-sidebar: #efece5;
+  --surface-composer: #ffffff;
   --surface-card: #ffffff;
-  --surface-elevated: #eeebe4;
-  --surface-code: #f5f3ed;
-  --surface-user-bubble: #efeae0;
+  --surface-elevated: #e6e1d7;
+  --surface-hover: #e9e5dc;
+  --surface-code: #f4f1ea;
+  --surface-user-bubble: #ece7dd;
 
-  --border-subtle: #e6e1d7;
-  --border-strong: #d3cdc0;
+  --border-subtle: #e2ddd3;
+  --border-strong: #cfc9bc;
+  --border-composer: #d6d0c4;
 
   --ink-primary: #1a1917;
-  --ink-secondary: #57534e;
-  --ink-muted: #847e75;
+  --ink-secondary: #4c4843;
+  --ink-muted: #7c776f;
 
-  --accent-amber: #b45309;
-  --accent-amber-soft: rgba(180, 83, 9, 0.1);
-  --accent-blue: #1e40af;
-  --accent-blue-soft: rgba(30, 64, 175, 0.08);
+  --accent-amber: #c96442;
+  --accent-amber-hover: #b65433;
+  --accent-amber-soft: rgba(201, 100, 66, 0.12);
+  --accent-blue: #2563eb;
+  --accent-blue-soft: rgba(37, 99, 235, 0.09);
   --accent-emerald: #0f766e;
   --accent-emerald-soft: rgba(15, 118, 110, 0.1);
   --accent-danger: #b91c1c;
   --accent-danger-soft: rgba(185, 28, 28, 0.09);
 
+  --shadow-composer: 0 8px 28px rgba(26, 25, 23, 0.06), 0 1px 3px rgba(26, 25, 23, 0.04);
+
   color-scheme: light;
 }
 
 .dark {
-  /* Perplexity-inspired Graphite Obsidian + Deep Petrol Teal Dark Mode */
-  --surface-page: #16171b;
-  --surface-sidebar: #16171b;
-  --surface-card: #202125;
-  --surface-elevated: #282a30;
-  --surface-code: #121317;
-  --surface-user-bubble: #202125;
+  /* Reference-Matched Warm Matte Charcoal 3-Tier Surface System */
+  --surface-page: #191919;
+  --surface-sidebar: #222220;
+  --surface-composer: #30302e;
+  --surface-card: #262624;
+  --surface-elevated: #2e2e2b;
+  --surface-hover: #2c2c29;
+  --surface-code: #141413;
+  --surface-user-bubble: #2c2b28;
 
-  --border-subtle: #25272d;
-  --border-strong: #32353e;
+  --border-subtle: #31312e;
+  --border-strong: #44433f;
+  --border-composer: #464540;
 
-  --ink-primary: #f1f2f4;
-  --ink-secondary: #a1a3aa;
-  --ink-muted: #6e7078;
+  --ink-primary: #efefef;
+  --ink-secondary: #cbc8c2;
+  --ink-muted: #93908a;
 
-  /* Petrol Teal signature accent (replaces warm amber in dark mode) */
-  --accent-amber: #20b8cd;
-  --accent-amber-soft: rgba(32, 184, 205, 0.14);
-  --accent-blue: #38bdf8;
-  --accent-blue-soft: rgba(56, 189, 248, 0.13);
-  --accent-emerald: #2dd4bf;
-  --accent-emerald-soft: rgba(45, 212, 191, 0.13);
+  /* Signature Terracotta Coral Accent (sampled #D97757) */
+  --accent-amber: #d97757;
+  --accent-amber-hover: #e38668;
+  --accent-amber-soft: rgba(217, 119, 87, 0.15);
+  --accent-blue: #60a5fa;
+  --accent-blue-soft: rgba(96, 165, 250, 0.14);
+  --accent-emerald: #34d399;
+  --accent-emerald-soft: rgba(52, 211, 153, 0.14);
   --accent-danger: #f87171;
   --accent-danger-soft: rgba(248, 113, 113, 0.14);
 
-  /* Reference-sampled petrol teal card gradients */
-  --teal-card-hero: linear-gradient(135deg, #065d66 0%, #19797e 100%);
-  --teal-card-deep: linear-gradient(135deg, #0b2025 0%, #0e2d33 100%);
-  --teal-card-border: #1a4750;
-  --teal-card-border-hover: #248a96;
+  --shadow-composer: 0 12px 34px rgba(0, 0, 0, 0.32), 0 2px 6px rgba(0, 0, 0, 0.2);
 
   color-scheme: dark;
-}
-
-/* Subtle petrol-teal dark mode treatments for starter cards */
-.dark .starter-card-featured {
-  background: var(--teal-card-hero);
-  border-color: #21838a;
-}
-
-.dark .starter-card-featured:hover {
-  border-color: #2fc2d6;
-  filter: brightness(1.06);
-}
-
-.dark .starter-card-teal {
-  background: var(--teal-card-deep);
-  border-color: var(--teal-card-border);
-}
-
-.dark .starter-card-teal:hover {
-  border-color: var(--teal-card-border-hover);
-  background: linear-gradient(135deg, #0d272d 0%, #11373e 100%);
 }
 
 @theme inline {
@@ -101,6 +89,13 @@ body {
   background-color: var(--surface-page);
   color: var(--ink-primary);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Composer distinct elevated surface utility */
+.composer-shell {
+  background-color: var(--surface-composer);
+  border-color: var(--border-composer);
+  box-shadow: var(--shadow-composer);
 }
 
 /* Subtle editorial scrollbars */
@@ -130,7 +125,7 @@ body {
 .editorial-prose {
   color: var(--ink-primary);
   font-size: 0.965rem;
-  line-height: 1.72;
+  line-height: 1.74;
   word-break: break-word;
 }
 
@@ -143,7 +138,7 @@ body {
 }
 
 .editorial-prose p {
-  margin: 0.7rem 0;
+  margin: 0.72rem 0;
 }
 
 .editorial-prose h1,
@@ -154,7 +149,7 @@ body {
   font-weight: 600;
   color: var(--ink-primary);
   letter-spacing: -0.012em;
-  margin-top: 1.25rem;
+  margin-top: 1.3rem;
   margin-bottom: 0.5rem;
   line-height: 1.3;
 }
@@ -186,7 +181,7 @@ body {
 }
 
 .editorial-prose li {
-  margin: 0.28rem 0;
+  margin: 0.3rem 0;
 }
 
 .editorial-prose li::marker {
@@ -200,7 +195,7 @@ body {
 
 .editorial-prose blockquote {
   margin: 0.85rem 0;
-  padding: 0.5rem 0.95rem;
+  padding: 0.55rem 1rem;
   border-left: 2.5px solid var(--accent-amber);
   background: var(--surface-code);
   border-radius: 0 0.5rem 0.5rem 0;
@@ -218,10 +213,10 @@ body {
 
 .editorial-prose pre {
   margin: 0.85rem 0;
-  padding: 0.85rem 1rem;
+  padding: 0.9rem 1.05rem;
   background: var(--surface-code);
   border: 1px solid var(--border-subtle);
-  border-radius: 0.65rem;
+  border-radius: 0.7rem;
   overflow-x: auto;
 }
 
@@ -240,7 +235,7 @@ body {
 }
 
 .editorial-prose a {
-  color: var(--accent-blue);
+  color: var(--accent-amber);
   text-decoration: underline;
   text-underline-offset: 2px;
 }
@@ -250,7 +245,7 @@ body {
   margin: 0.9rem 0;
   overflow-x: auto;
   border: 1px solid var(--border-subtle);
-  border-radius: 0.65rem;
+  border-radius: 0.7rem;
   background: var(--surface-card);
 }
 
@@ -269,29 +264,29 @@ body {
 .editorial-prose th {
   text-align: left;
   font-weight: 600;
-  padding: 0.55rem 0.8rem;
+  padding: 0.6rem 0.85rem;
   color: var(--ink-primary);
   white-space: nowrap;
 }
 
 .editorial-prose td {
-  padding: 0.52rem 0.8rem;
+  padding: 0.55rem 0.85rem;
   border-top: 1px solid var(--border-subtle);
   color: var(--ink-primary);
   vertical-align: top;
 }
 
 .editorial-prose tbody tr:hover {
-  background: var(--surface-page);
+  background: var(--surface-hover);
 }
 
 /* KaTeX math readability */
 .editorial-prose .katex-display {
   margin: 0.9rem 0;
-  padding: 0.65rem 0.9rem;
+  padding: 0.7rem 0.95rem;
   background: var(--surface-code);
   border: 1px solid var(--border-subtle);
-  border-radius: 0.6rem;
+  border-radius: 0.65rem;
   overflow-x: auto;
   overflow-y: hidden;
 }

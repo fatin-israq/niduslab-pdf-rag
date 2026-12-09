@@ -3,7 +3,6 @@
 import { useState } from "react";
 import {
   AlertTriangle,
-  BookOpen,
   Calculator,
   Check,
   ChevronDown,
@@ -17,6 +16,7 @@ import {
   Terminal,
 } from "lucide-react";
 import type { ChatMessageUI, RichSourceCitation } from "@/lib/types";
+import { BrandIcon } from "./BrandIcon";
 import { MarkdownRenderer } from "./MarkdownRenderer";
 
 interface MessageBubbleProps {
@@ -87,12 +87,12 @@ export function MessageBubble({
   return (
     <article className="w-full space-y-3">
       {/* Assistant Header Row */}
-      <div className="flex items-center gap-2 text-xs text-[var(--ink-muted)]">
-        <span className="flex h-6 w-6 items-center justify-center rounded-md border border-[var(--border-subtle)] bg-[var(--surface-card)] text-[var(--accent-amber)]">
-          <BookOpen className="h-3.5 w-3.5" />
+      <div className="flex items-center gap-2.5 text-xs text-[var(--ink-muted)]">
+        <span className="flex h-6 w-6 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-sidebar)] text-[var(--accent-amber)]">
+          <BrandIcon variant="mark" className="h-4 w-4" />
         </span>
         <span className="font-medium text-[var(--ink-secondary)]">
-          ML Essentials Assistant
+          NidusLab · ML Essentials
         </span>
         {message.isStreaming && message.statusMessage && (
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--surface-sidebar)] px-2.5 py-0.5 text-[11px] text-[var(--ink-secondary)]">

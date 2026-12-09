@@ -29,22 +29,38 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "NidusLab · Machine Learning Essentials RAG",
+  title: {
+    default: "NidusLab — Machine Learning Essentials",
+    template: "%s · NidusLab",
+  },
   description:
-    "Grounded PDF RAG workspace over Machine Learning Essentials (48 pages, 15 tables, 18 vector figures) with deterministic Python math and visual source inspection.",
+    "Grounded PDF research workspace over Machine Learning Essentials (48 pages, 15 tables, 18 vector figures) with deterministic Python math and visual source inspection.",
+  applicationName: "NidusLab",
+  icons: {
+    icon: [
+      { url: "/logo.svg", type: "image/svg+xml" },
+    ],
+  },
+  openGraph: {
+    title: "NidusLab — Machine Learning Essentials",
+    description:
+      "Grounded textbook RAG with exact PDF page citations, deterministic Python calculations, and 300-DPI figure inspection.",
+    type: "website",
+  },
 };
 
 const THEME_INIT_SCRIPT = `
 (function() {
   try {
     var stored = localStorage.getItem('nidus_theme');
-    var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (stored === 'dark' || (!stored && prefersDark)) {
-      document.documentElement.classList.add('dark');
-    } else {
+    if (stored === 'light') {
       document.documentElement.classList.remove('dark');
+    } else {
+      document.documentElement.classList.add('dark');
     }
-  } catch (e) {}
+  } catch (e) {
+    document.documentElement.classList.add('dark');
+  }
 })();
 `;
 
