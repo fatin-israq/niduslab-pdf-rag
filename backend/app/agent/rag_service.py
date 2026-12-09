@@ -31,6 +31,7 @@ from backend.app.retrieval.hybrid_search import (
     HybridRetriever,
     HybridSearchResponse,
     SearchResult,
+    extract_query_references,
 )
 from backend.app.schemas import (
     ChatHistoryMessage,
@@ -96,10 +97,68 @@ _REFUSAL_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"\bcannot\s+(?:be\s+)?answer(?:ed)?\s+(?:from|using)\s+(?:the\s+)?(?:provided|retrieved|book)\b", re.IGNORECASE),
 )
 
-# Short follow-up pronoun heuristic for conversational retrieval augmentation
+# Short/medium follow-up detection for conversational retrieval augmentation
 _PRONOUN_FOLLOWUP_RE = re.compile(
-    r"\b(?:it|its|that|this|they|them|those|these|he|she|same|above|previous)\b",
+    r"\b(?:it|its|itself|that|this|they|them|their|theirs|those|these|he|she|same|above|previous|former|latter|other|others|both|either|neither|such)\b",
     re.IGNORECASE,
+)
+_SELF_BOOK_REF_RE = re.compile(
+    r"\bthis\s+(?:book|textbook|pdf|guide|document)\b",
+    re.IGNORECASE,
+)
+_CONTINUATION_LEAD_RE = re.compile(
+    r"^(?:"
+    r"(?:and|but|or|so|also|then|yet|still|plus|wait|ok|okay|well)\b"
+    r"|what\s+(?:about|if|else)\b"
+    r"|how\s+(?:about|so|come)\b"
+    r"|why\s+(?:not|so|else|though)\b"
+    r"|instead\b"
+    r"|(?:versus|vs\.?|compared\s+(?:to|with)|in\s+contrast)\b"
+    r"|(?:same|similar(?:ly)?|likewise)\s+(?:for|with|to|about)\b"
+    r"|try\s+\d"
+    r")",
+    re.IGNORECASE,
+)
+_TOKEN_RE = re.compile(r"[a-z0-9]+", re.IGNORECASE)
+_HAS_DIGIT_RE = re.compile(r"\d")
+
+# Stopwords and generic conversational/meta terms that do not establish a standalone topic
+_GENERIC_FOLLOWUP_TOKENS: frozenset[str] = frozenset(
+    {
+        # Stopwords / interrogatives / auxiliaries / determiners / prepositions
+        "a", "an", "the", "and", "or", "but", "not", "no", "yes", "so", "if",
+        "in", "on", "at", "to", "for", "of", "with", "by", "from", "about",
+        "as", "into", "than", "then", "also", "just", "only", "very", "too",
+        "is", "are", "was", "were", "be", "been", "being", "am",
+        "isn", "aren", "wasn", "weren",
+        "do", "does", "did", "done", "doing", "don", "doesn", "didn", "t",
+        "have", "has", "had", "haven", "hasn", "hadn",
+        "can", "could", "couldn", "would", "wouldn", "should", "shouldn",
+        "will", "won", "may", "might", "must",
+        "i", "me", "my", "we", "us", "our", "you", "your",
+        "it", "its", "itself", "that", "this", "they", "them", "their", "theirs",
+        "those", "these", "he", "she",
+        "what", "why", "how", "when", "where", "which", "who", "whom", "whose",
+        "one", "ones", "some", "any", "all", "both", "each", "either", "neither",
+        "other", "others", "same", "else", "more", "most", "less", "much", "many",
+        "there", "here", "again",
+        # Generic conversational / meta-request tokens (not standalone ML topics)
+        "explain", "elaborate", "clarify", "expand", "continue", "repeat",
+        "detail", "details", "further", "deeper", "briefly", "brief", "short",
+        "simpler", "simple", "simply", "terms", "words", "plain",
+        "example", "examples", "instance", "reason", "reasons", "cause",
+        "mean", "means", "meaning", "work", "works", "happen", "happens", "matter", "matters",
+        "true", "false", "sure", "really", "right", "correct", "exact", "exactly",
+        "source", "sources", "citation", "citations", "cite", "reference", "references",
+        "page", "pages", "section", "chapter", "table", "figure", "formula", "equation",
+        "math", "calculate", "calculation", "prove", "proof", "derive", "derivation",
+        "show", "tell", "give", "list", "summarize", "summarise", "summary",
+        "benefit", "benefits", "drawback", "drawbacks", "limitation", "limitations",
+        "pro", "pros", "con", "cons", "advantage", "advantages", "disadvantage", "disadvantages",
+        "difference", "differences", "compare", "comparison", "main", "key", "primary",
+        "please", "thanks", "thank", "ok", "okay", "wait", "well",
+        "anything", "something", "another",
+    }
 )
 
 
@@ -157,7 +216,7 @@ def _format_context_prompt(
     parts: list[str] = []
 
     if history:
-        recent = history[-4:]
+        recent = history[-6:]
         hist_lines = ["CONVERSATION HISTORY (for resolving follow-up references only):"]
         for msg in recent:
             role_label = "User" if msg.role == "user" else "Assistant"
@@ -186,18 +245,116 @@ def _format_context_prompt(
     return "\n\n---\n\n".join(parts)
 
 
+def _extract_content_tokens(text: str) -> set[str]:
+    """Return lowercase non-generic, non-numeric tokens that represent topical content."""
+    return {
+        tok
+        for tok in _TOKEN_RE.findall(text.lower())
+        if tok not in _GENERIC_FOLLOWUP_TOKENS and not tok.isdigit()
+    }
+
+
+def _is_content_free_followup(clean: str) -> bool:
+    """True when a short query contains only stopwords/interrogatives/generic meta words."""
+    if len(clean.split()) > 8:
+        return False
+    tokens = _TOKEN_RE.findall(clean.lower())
+    return bool(tokens) and all(tok in _GENERIC_FOLLOWUP_TOKENS for tok in tokens)
+
+
+def _is_followup_query(
+    clean: str, history: list[ChatHistoryMessage] | None = None
+) -> bool:
+    """Detect short context-dependent follow-ups without polluting standalone topic switches."""
+    words = clean.split()
+    word_count = len(words)
+    if word_count == 0 or word_count > 12:
+        return False
+
+    refs = extract_query_references(clean)
+    has_explicit_ref = bool(refs.exact_labels or refs.section_nums)
+
+    # 1. Explicit conversational continuation / contrastive / counterfactual openings
+    #    e.g. "Why not?", "What about lasso?", "And for 80 m²?", "What if debt ratio is 0.3?"
+    if _CONTINUATION_LEAD_RE.search(clean):
+        return True
+
+    # 2. Content-free / generic-meta short follow-ups (no standalone domain subject)
+    #    e.g. "Why?", "How?", "Explain more", "Elaborate", "Main benefit?", "Which page?"
+    if not has_explicit_ref and _is_content_free_followup(clean):
+        return True
+
+    # 3. Short anaphoric / pronoun follow-ups (ignoring self-references like "this book")
+    if word_count <= 10:
+        without_book_ref = _SELF_BOOK_REF_RE.sub(" ", clean)
+        if _PRONOUN_FOLLOWUP_RE.search(without_book_ref):
+            return True
+
+    # 4. Short numeric parameter-substitution fragments overlapping prior turn vocabulary
+    #    e.g. "80 m², 10 years old?" or "Debt ratio 0.3?"
+    if (
+        history
+        and word_count <= 8
+        and not has_explicit_ref
+        and _HAS_DIGIT_RE.search(clean)
+    ):
+        query_content = _extract_content_tokens(clean)
+        if query_content:
+            recent_text = " ".join(
+                m.content for m in history[-2:] if m.content and m.content.strip()
+            )
+            if query_content & _extract_content_tokens(recent_text):
+                return True
+
+    return False
+
+
 def _augment_query_with_history(
     question: str, history: list[ChatHistoryMessage] | None
 ) -> str:
-    """If the user asks a short pronoun follow-up in chat, include prior user context for retrieval."""
+    """Augment short context-dependent follow-ups with anchor user context for retrieval.
+
+    Handles zero-pronoun follow-ups ("Why not?", "Explain more", "Main benefit?"),
+    contrastive/counterfactual follow-ups ("What about lasso?", "What if debt ratio is 0.3?"),
+    anaphoric follow-ups ("How does it work?"), parameter-substitution fragments
+    ("80 m², 10 years old?"), and chained multi-turn follow-ups while keeping
+    standalone topic switches (e.g. "What is k-means?", "What is RoPE?") untouched.
+    """
     clean = question.strip()
-    if not history:
+    if not clean or not history:
         return clean
-    if len(clean.split()) <= 8 and _PRONOUN_FOLLOWUP_RE.search(clean):
-        for msg in reversed(history):
-            if msg.role == "user" and msg.content.strip():
-                return f"{msg.content.strip()} — {clean}"
-    return clean
+    if not _is_followup_query(clean, history):
+        return clean
+
+    prior_users = [
+        msg.content.strip()
+        for msg in history
+        if msg.role == "user" and msg.content and msg.content.strip()
+    ]
+    if not prior_users:
+        return clean
+
+    # Walk backwards to find the most recent standalone anchor question, while keeping
+    # at most one intermediate topical follow-up (e.g. "What about lasso?") if present.
+    anchor: str | None = None
+    topical_refinement: str | None = None
+
+    for prev_q in reversed(prior_users):
+        if not _is_followup_query(prev_q):
+            anchor = prev_q
+            break
+        if topical_refinement is None and _extract_content_tokens(prev_q):
+            topical_refinement = prev_q
+
+    prefix_parts: list[str] = []
+    if anchor:
+        prefix_parts.append(anchor)
+    if topical_refinement and topical_refinement != anchor:
+        prefix_parts.append(topical_refinement)
+    if not prefix_parts:
+        prefix_parts.append(prior_users[-1])
+
+    return f"{' '.join(prefix_parts)} — {clean}"
 
 
 def _is_refusal_text(text: str) -> bool:

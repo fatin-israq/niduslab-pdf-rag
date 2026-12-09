@@ -1026,4 +1026,144 @@ def test_math_tool_safe_list_indexing_and_sandbox_boundaries() -> None:
     assert attr.ok is False
 
 
+def test_followup_query_augmentation_handles_short_elliptical_and_chained_followups() -> None:
+    from backend.app.agent.rag_service import _augment_query_with_history
+
+    ridge_history = [
+        ChatHistoryMessage(
+            role="user",
+            content="Does ridge regression set weights to exactly zero?",
+        ),
+        ChatHistoryMessage(
+            role="assistant",
+            content=(
+                "No — ridge regression does not set weights to exactly zero "
+                "(Section 3.5 Regularisation, PDF Page 17; Table 3.5.1, PDF Page 18)."
+            ),
+        ),
+    ]
+
+    # Zero-pronoun & elliptical short follow-ups MUST carry prior topic context
+    for followup in (
+        "Why not?",
+        "Why?",
+        "How so?",
+        "Explain more",
+        "Elaborate",
+        "Main benefit?",
+        "Any drawbacks?",
+        "Which page?",
+        "Give an example",
+        "What about lasso?",
+        "And logistic regression?",
+        "Compare it with lasso",
+        "Why doesn't it?",
+    ):
+        aug = _augment_query_with_history(followup, ridge_history)
+        assert aug == f"Does ridge regression set weights to exactly zero? — {followup}", (
+            f"Expected history augmentation for {followup!r}, got {aug!r}"
+        )
+
+    # Standalone topic switches (both in-book and out-of-book) MUST remain untouched
+    for standalone in (
+        "What is k-means?",
+        "Explain backpropagation",
+        "Explain Table 3.5.1",
+        "What is RoPE?",
+        "Explain LoRA",
+        "What is the capital of France?",
+        "Why is the sky blue?",
+        "What does this book say about RoPE?",
+        "What is 2 + 2?",
+    ):
+        aug = _augment_query_with_history(standalone, ridge_history)
+        assert aug == standalone, (
+            f"Standalone query {standalone!r} should not be augmented, got {aug!r}"
+        )
+
+    # Numeric parameter-substitution follow-ups inherit prior calculation/tree context
+    house_history = [
+        ChatHistoryMessage(
+            role="user",
+            content="House-price model: 70 m², 5 years old. Price?",
+        ),
+        ChatHistoryMessage(
+            role="assistant",
+            content="Using Section 3.2 (PDF Page 16), the predicted price is $179,500.",
+        ),
+    ]
+    assert (
+        _augment_query_with_history("80 m², 10 years old?", house_history)
+        == "House-price model: 70 m², 5 years old. Price? — 80 m², 10 years old?"
+    )
+
+    loan_history = [
+        ChatHistoryMessage(
+            role="user",
+            content="Loan tree: income above 40k, debt ratio 0.5. Approve?",
+        ),
+        ChatHistoryMessage(
+            role="assistant",
+            content="No — reject the loan per Figure 7.1.1 (PDF Page 33).",
+        ),
+    ]
+    assert (
+        _augment_query_with_history("Debt ratio 0.3?", loan_history)
+        == "Loan tree: income above 40k, debt ratio 0.5. Approve? — Debt ratio 0.3?"
+    )
+
+    # Chained multi-turn follow-ups preserve the original anchor + topical refinement
+    chained_history = [
+        *ridge_history,
+        ChatHistoryMessage(role="user", content="Why not?"),
+        ChatHistoryMessage(
+            role="assistant",
+            content="Ridge adds a sum-of-squares penalty that shrinks weights smoothly towards zero.",
+        ),
+    ]
+    assert (
+        _augment_query_with_history("What about lasso?", chained_history)
+        == "Does ridge regression set weights to exactly zero? — What about lasso?"
+    )
+
+    chained_with_lasso = [
+        *chained_history,
+        ChatHistoryMessage(role="user", content="What about lasso?"),
+        ChatHistoryMessage(
+            role="assistant",
+            content="Lasso uses a sum of absolute values penalty and drives weights to zero.",
+        ),
+    ]
+    assert (
+        _augment_query_with_history("Main benefit?", chained_with_lasso)
+        == "Does ridge regression set weights to exactly zero? What about lasso? — Main benefit?"
+    )
+
+
+def test_followup_why_not_retrieves_section_3_5_and_table_3_5_1() -> None:
+    from backend.app.agent.rag_service import _augment_query_with_history
+    from backend.app.retrieval.hybrid_search import HybridRetriever
+
+    history = [
+        ChatHistoryMessage(
+            role="user",
+            content="Does ridge regression set weights to exactly zero?",
+        ),
+        ChatHistoryMessage(
+            role="assistant",
+            content="No — ridge regression does not set weights to exactly zero.",
+        ),
+    ]
+    retrieval_query = _augment_query_with_history("Why not?", history)
+    retriever = HybridRetriever()
+    resp = retriever.search(retrieval_query)
+
+    assert resp.is_relevant is True
+    assert resp.top_rerank_score > 0.0
+    top_ids = {r.chunk.chunk_id for r in resp.results[:3]}
+    assert "prose_3_5_regularisation_0" in top_ids
+    assert "table_3_5_1" in top_ids
+
+
+
 
