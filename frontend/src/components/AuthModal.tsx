@@ -13,7 +13,11 @@ import {
   ShieldCheck,
   X,
 } from "lucide-react";
-import { getSupabaseClient, isSupabaseConfigured } from "@/lib/supabase";
+import {
+  getAuthRedirectUrl,
+  getSupabaseClient,
+  isSupabaseConfigured,
+} from "@/lib/supabase";
 import { BrandIcon } from "./BrandIcon";
 
 interface AuthModalProps {
@@ -97,9 +101,11 @@ function AuthModalDialog({
           onClose();
         }
       } else {
+        const emailRedirectTo = getAuthRedirectUrl();
         const { data, error } = await supabase.auth.signUp({
           email: trimmedEmail,
           password,
+          options: emailRedirectTo ? { emailRedirectTo } : undefined,
         });
         if (error) {
           setErrorMsg(error.message);
@@ -112,7 +118,7 @@ function AuthModalDialog({
           onClose();
         } else {
           setInfoMsg(
-            "Account created. Check your email inbox to confirm your address, then sign in to claim your guest chats."
+            "Account created. Check your email inbox and click the confirmation link to return here signed in and claim your guest chats."
           );
         }
       }

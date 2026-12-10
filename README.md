@@ -187,6 +187,7 @@ To enable Supabase Free Tier:
 1. Create a free project at [supabase.com](https://supabase.com/).
 2. Run [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL Editor (creates `chat_sessions`, `chat_messages`, indexes, `updated_at` trigger, RLS policies, and role grants).
 3. Add your project URL, `anon` key, and `service_role` key to `.env` (see `.env.example`).
+4. In **Supabase Dashboard -> Authentication -> URL Configuration**, set **Site URL** to your deployed app URL (e.g. `https://niduslab-pdf-rag.vercel.app`) and add your production, preview, and local URLs (e.g. `https://niduslab-pdf-rag.vercel.app/**`, `http://localhost:3000/**`) to **Redirect URLs** so email confirmation links return to the deployed app instead of `localhost`.
 
 ---
 

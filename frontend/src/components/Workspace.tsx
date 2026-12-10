@@ -169,6 +169,40 @@ export function Workspace() {
     const id = getOrCreateClientId();
     clientIdRef.current = id;
 
+    // Inspect URL auth callback params before Supabase clears the hash/query.
+    let isAuthCallback = false;
+    let pendingAuthError: string | null = null;
+    if (typeof window !== "undefined") {
+      const hashParams = new URLSearchParams(
+        window.location.hash.replace(/^#/, "")
+      );
+      const searchParams = new URLSearchParams(window.location.search);
+      const authError =
+        hashParams.get("error_description") ||
+        searchParams.get("error_description") ||
+        hashParams.get("error") ||
+        searchParams.get("error");
+
+      if (authError) {
+        pendingAuthError = authError.replace(/\+/g, " ");
+        window.history.replaceState(
+          {},
+          document.title,
+          window.location.pathname
+        );
+      } else if (
+        hashParams.has("access_token") ||
+        hashParams.get("type") === "signup" ||
+        searchParams.has("code")
+      ) {
+        isAuthCallback = true;
+      }
+    }
+
+    const errorTimer = pendingAuthError
+      ? window.setTimeout(() => pushToast("error", pendingAuthError), 0)
+      : null;
+
     void fetchHealth()
       .then((h) => setHealth(h))
       .catch(() => {
@@ -178,25 +212,34 @@ export function Workspace() {
     const supabase = getSupabaseClient();
     if (!supabase) {
       void refreshSessions(null, id);
-      return;
+      return () => {
+        if (errorTimer !== null) window.clearTimeout(errorTimer);
+      };
     }
 
     let active = true;
     void supabase.auth.getSession().then(async ({ data }) => {
       if (!active) return;
       if (data.session) {
-        await claimAndSyncSession(data.session, false);
+        await claimAndSyncSession(data.session, isAuthCallback);
       } else {
         await refreshSessions(null, id);
       }
     });
 
     const { data: listener } = supabase.auth.onAuthStateChange(
-      (_event, nextSession) => {
+      (event, nextSession) => {
         if (!active) return;
         if (nextSession) {
-          setUser(nextSession.user);
-          accessTokenRef.current = nextSession.access_token;
+          if (
+            event === "SIGNED_IN" &&
+            claimedUserRef.current !== nextSession.user.id
+          ) {
+            void claimAndSyncSession(nextSession, true);
+          } else {
+            setUser(nextSession.user);
+            accessTokenRef.current = nextSession.access_token;
+          }
         } else {
           setUser(null);
           accessTokenRef.current = null;
@@ -207,9 +250,10 @@ export function Workspace() {
 
     return () => {
       active = false;
+      if (errorTimer !== null) window.clearTimeout(errorTimer);
       listener.subscription.unsubscribe();
     };
-  }, [claimAndSyncSession, refreshSessions]);
+  }, [claimAndSyncSession, pushToast, refreshSessions]);
 
   // New chat handler + Cmd/Ctrl+K global shortcut
   const handleNewChat = useCallback(() => {
